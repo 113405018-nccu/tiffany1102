@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>🎨 平面設計學習紀錄</title><meta name="data-notion-page-icon" content="🎨"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%8E%A8%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="408c3007-814f-801d-a340-e701573fe7ac" class="page sans" data-notion-page-icon="🎨"><header><div class="page-header-icon undefined"><span class="icon" data-emoji="🎨"></span></div><h1 class="page-title" dir="auto"><strong>🎨 平面設計學習紀錄</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="408c3007-814f-80e8-88c0-f258a2db5f6d" class="" dir="auto">作品一(Sunshine):<a href="https://canva.link/3yy8r053s56pcf4">https://canva.link/3yy8r053s56pcf4</a></p><p id="408c3007-814f-8046-b564-fc99e2b0b7fa" class="" dir="auto">作品二(狗狗慶生賀卡):<a href="https://canva.link/4zafjrjh5kbqlfv">https://canva.link/4zafjrjh5kbqlfv</a></p><p id="408c3007-814f-802f-89a2-cb45b3e6a5e9" class="" dir="auto">AI討論連結:<a href="https://chatgpt.com/share/6ae36820-b3b8-83ee-9dcd-5ab51218ad05">https://chatgpt.com/share/6ae36820-b3b8-83ee-9dcd-5ab51218ad05</a></p><h2 id="408c3007-814f-802a-875f-d059c712cf9d" class="" dir="auto"><strong>一、今日學習重點</strong></h2><p id="408c3007-814f-8059-9b8e-d2a1095be2fe" class="" dir="auto">今天透過 Canva 設計範本的觀察，以及兩張個人作品的討論，我開始學習如何從整體構圖、元素大小、留白、色彩與文字配置等角度，思考一張設計作品。</p><p id="408c3007-814f-80e0-91c7-df9df19f5026" class="" dir="auto">我發現，設計不只是把喜歡的素材放在一起，更重要的是理解每個元素的作用，並讓它們共同傳達想要呈現的情境與氛圍。</p><h2 id="408c3007-814f-803a-848f-d6e3d66c3204" class="" dir="auto">二、重要設計觀念</h2><h3 id="408c3007-814f-806d-a47d-eda4d6cd890f" class="" dir="auto">1. 空間配置與留白（White Space）</h3><p id="408c3007-814f-8052-abb5-fed0900e422c" class="" dir="auto">留白是指畫面中沒有被主要資訊或裝飾占據的空間，不一定是純白色。</p><p id="408c3007-814f-8062-97da-d79fde70fa75" class="" dir="auto"><strong>留白的作用：</strong></p><ul id="408c3007-814f-8056-85a6-dc7c4f82528a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓主要資訊更突出。</li></ul><ul id="408c3007-814f-8009-bbe6-c79cf22a6cb1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">區隔不同的內容區域。</li></ul><ul id="408c3007-814f-8021-95b6-dac8cd3f09a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">增加畫面的呼吸感，避免視覺過於擁擠。</li></ul><ul id="408c3007-814f-80ea-aa62-d938efd6c501" class="bulleted-list" dir="auto"><li style="list-style-type:disc">引導觀者的視線，建立清楚的閱讀順序。</li></ul><p id="408c3007-814f-8028-8a6a-d88dbee982f0" class="" dir="auto"><strong>學習重點：</strong></p><p id="408c3007-814f-8001-971e-ea205851678a" class="" dir="auto">留白不是浪費空間，也不代表畫面還沒完成。有時候不增加元素，反而能讓原本的設計更有質感。</p><p id="408c3007-814f-80c6-841b-f059d7926bb1" class="" dir="auto">例如，當畫面下方已經有大量花朵時，上方可以保留較多留白，避免整張圖的元素過於密集。</p><h3 id="408c3007-814f-8064-b8c0-fa0c74134a5d" class="" dir="auto">2. 視覺重量（Visual Weight）</h3><p id="408c3007-814f-80aa-889d-e2f12adb88f3" class="" dir="auto">視覺重量是指一個元素在畫面中具有多強的視覺存在感，以及它吸引注意力的程度。</p><p id="408c3007-814f-80d1-b934-fa6b5064d0af" class="" dir="auto">影響視覺重量的因素包括：</p><table id="408c3007-814f-808f-8347-ca3190e1f115" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="408c3007-814f-8098-bfff-db2b3d5b2f8b" dir="ltr"><th id="cmVQ" class="simple-table-header-color simple-table-header">因素</th><th id="l[RY" class="simple-table-header-color simple-table-header">視覺效果</th></tr></thead><tbody><tr id="408c3007-814f-80d3-bf08-c2a1f3f53eff" dir="ltr"><td id="cmVQ" class="">大小</td><td id="l[RY" class="">通常越大，越容易吸引注意</td></tr><tr id="408c3007-814f-80b9-90fb-f5c991d91db0" dir="ltr"><td id="cmVQ" class="">顏色</td><td id="l[RY" class="">鮮豔或對比強烈的顏色較突出</td></tr><tr id="408c3007-814f-808f-be00-c40b3fec3481" dir="ltr"><td id="cmVQ" class="">密度</td><td id="l[RY" class="">元素密集的區域通常較有存在感</td></tr><tr id="408c3007-814f-8024-9b15-ce80c931bc67" dir="ltr"><td id="cmVQ" class="">明暗對比</td><td id="l[RY" class="">與背景反差越大，越容易被看見</td></tr><tr id="408c3007-814f-80b6-b130-c851095336ca" dir="ltr"><td id="cmVQ" class="">形狀與細節</td><td id="l[RY" class="">特殊造型或細節豐富的元素容易成為焦點</td></tr></tbody></table><p id="408c3007-814f-80f0-b8ec-fb3e93fee188" class="" dir="auto"><strong>學習重點：</strong></p><p id="408c3007-814f-8076-abf2-ecd46f750a56" class="" dir="auto">畫面不需要每個區域都一樣豐富，而是要有主次之分。</p><p id="408c3007-814f-800f-b27e-cefd1bf8e3fe" class="" dir="auto">例如，底部花海的元素較多，上方就可以相對簡潔；如果中央有大型主標題，周圍的裝飾就不應該過度搶眼。</p><h3 id="408c3007-814f-80ce-a84f-d333933622dc" class="" dir="auto">3. 視覺平衡不等於上下對稱</h3><p id="408c3007-814f-8044-b8ea-f4c65ba2b269" class="" dir="auto">對稱是讓兩側或上下的元素呈現相似的分布；平衡則是讓不同的元素放在一起時，整體仍然協調。</p><ul id="408c3007-814f-8033-8f42-eaf1e3cf90f1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>對稱構圖：</strong> 視覺較穩定、整齊。</li></ul><ul id="408c3007-814f-80cd-a1f1-dd7400a77a75" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>非對稱構圖：</strong> 可以更自然、活潑，也更有變化。</li></ul><ul id="408c3007-814f-8024-922d-e9b0f30e7e35" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>視覺平衡：</strong> 不必讓元素數量相同，而是透過大小、顏色、位置與留白，讓視線分布得宜。</li></ul><p id="408c3007-814f-8053-b8e0-def50116d5d4" class="" dir="auto">例如，左上角放置蝴蝶與白花、底部安排豐富的花海，即使兩個區域不對稱，也可以形成有趣的視覺呼應。</p><h3 id="408c3007-814f-8022-b8ca-faeeb014ebac" class="" dir="auto">4. 元素大小與主次層級</h3><p id="408c3007-814f-8026-bff2-fdea25422634" class="" dir="auto">設計中的元素不應該全部一樣大，因為不同大小可以幫助觀者理解資訊的重要性。</p><p id="408c3007-814f-8065-a7ee-fe5d49539fa9" class="" dir="auto">常見的層級安排：</p><ol type="1" id="408c3007-814f-808a-a0de-ca3a8d12010a" class="numbered-list" start="1" dir="auto"><li><strong>主視覺：</strong> 最吸引目光的元素，例如大型標題或主要插畫。</li></ol><ol type="1" id="408c3007-814f-800f-b98b-ea86e94df6e9" class="numbered-list" start="2" dir="auto"><li><strong>次要資訊：</strong> 補充主題的文字或裝飾。</li></ol><ol type="1" id="408c3007-814f-80f5-b313-c10fa9218dd4" class="numbered-list" start="3" dir="auto"><li><strong>背景元素：</strong> 營造氛圍，但不應搶走主視覺的注意力。</li></ol><p id="408c3007-814f-80e4-9050-cc411ac9f735" class="" dir="auto">例如，在太陽花設計中，可以保留一片柔和的小黃花作為背景，再加入幾朵大小不同的太陽花，讓其中一兩朵稍微突出。</p><p id="408c3007-814f-80a2-b67e-df472c8288a2" class="" dir="auto">這樣比所有花朵大小相同、平均排列，更有自然生長的感覺。</p><h3 id="408c3007-814f-803f-b944-cdc8766dc380" class="" dir="auto">5. 色彩與整體風格的一致性</h3><p id="408c3007-814f-807e-a6e7-d4f199401831" class="" dir="auto">顏色不只是為了讓作品好看，也能建立元素之間的關係。</p><p id="408c3007-814f-804f-a010-d3c8364277a2" class="" dir="auto">以淡黃色系設計為例：</p><ul id="408c3007-814f-80a4-b750-dab282aebac0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">淡黃色：營造溫暖、柔和的氛圍。</li></ul><ul id="408c3007-814f-80f1-a6f2-e5b9340a5a84" class="bulleted-list" dir="auto"><li style="list-style-type:disc">深棕色：增加文字對比，讓主標題更清楚。</li></ul><ul id="408c3007-814f-8070-b229-c0b09bb345c5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">低飽和度的黃色：讓背景與裝飾更容易融合。</li></ul><ul id="408c3007-814f-804b-828a-c26b09f2327a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">柔和的綠色：可以作為點綴，增加自然感。</li></ul><p id="408c3007-814f-806d-ae8e-e56f6f32ce16" class="" dir="auto"><strong>學習重點：</strong></p><p id="408c3007-814f-8006-b631-c706875fb0c0" class="" dir="auto">色彩應該配合設計主題，而不是單純選擇自己喜歡的顏色。即使不同元素的風格不完全相同，也可以透過統一色調，讓整體更協調。</p><h3 id="408c3007-814f-80e5-9a0e-fb003bced88a" class="" dir="auto">6. 文字排版與字體選擇</h3><p id="408c3007-814f-80b4-a1bc-f24d44fd1f56" class="" dir="auto">字體本身也會影響作品的情緒與風格。</p><table id="408c3007-814f-80cd-8e3f-e599391d3562" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="408c3007-814f-802a-b096-ff4e0cd31511" dir="ltr"><th id="itSx" class="simple-table-header-color simple-table-header">字體類型</th><th id="]GPJ" class="simple-table-header-color simple-table-header">常見感受</th><th id="lRRF" class="simple-table-header-color simple-table-header">適合的情境</th></tr></thead><tbody><tr id="408c3007-814f-805f-9c37-ed1ff69a7a84" dir="ltr"><td id="itSx" class="">細長花體字</td><td id="]GPJ" class="">優雅、浪漫</td><td id="lRRF" class="">花園海報、婚禮邀請卡</td></tr><tr id="408c3007-814f-8051-b11d-f8841cdbdccf" dir="ltr"><td id="itSx" class="">圓潤粗體字</td><td id="]GPJ" class="">活潑、可愛</td><td id="lRRF" class="">生日賀卡、寵物主題</td></tr><tr id="408c3007-814f-800e-b2bd-c10108639fb2" dir="ltr"><td id="itSx" class="">手寫字體</td><td id="]GPJ" class="">親切、自然</td><td id="lRRF" class="">祝福卡片、生活風格設計</td></tr><tr id="408c3007-814f-8075-83ce-cb596d4dfefc" dir="ltr"><td id="itSx" class="">簡潔無襯線字體</td><td id="]GPJ" class="">俐落、清楚</td><td id="lRRF" class="">資訊文字、輔助標題</td></tr></tbody></table><p id="408c3007-814f-8016-80c7-e8f076516565" class="" dir="auto">文字排版也要建立層級，例如：</p><ul id="408c3007-814f-8001-b69d-f85948675de4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">小字：補充說明。</li></ul><ul id="408c3007-814f-8053-9414-c3073a1dee05" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大型主標題：成為視覺焦點。</li></ul><ul id="408c3007-814f-809e-9701-fdd573959dfd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡短副標題：補充情緒或主題。</li></ul><p id="408c3007-814f-80d4-9871-e257c1f4ff7e" class="" dir="auto">不一定需要很多文字。有時候只保留一個主標題，就能讓作品更簡潔、更有設計感。</p><h2 id="408c3007-814f-80db-9eed-fab1ada3a45a" class="" dir="auto">三、實際作品分析</h2><h3 id="408c3007-814f-805e-b5cd-eab98afb567c" class="" dir="auto">作品一：淡黃色太陽花設計 🌻</h3><figure id="408c3007-814f-805e-ade0-d735f27c2051" class="image" data-notion-image="sunflower_(1).png" dir="ltr"><a href="sunflower_(1).png"><img style="width:703.9874877929688px" src="sunflower_(1).png"/></a></figure><h4 id="408c3007-814f-808e-b896-f2abcd501093" class="" dir="auto">設計概念</h4><p id="408c3007-814f-8043-94b0-e08ae3c6d137" class="" dir="auto">以淡黃色直條紋作為背景，搭配左上角的蝴蝶、白花，以及底部的黃色花海，加入幾朵大小與顏色略有差異的太陽花。</p><p id="408c3007-814f-80ce-8223-e922610899f8" class="" dir="auto">整體希望呈現柔和、自然、浪漫的花園氛圍。</p><h4 id="408c3007-814f-808b-ad64-e16d394d0ae0" class="" dir="auto">已經嘗試的設計方法</h4><ul id="408c3007-814f-80bd-9312-e336a3e1357b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">降低背景條紋的飽和度或對比，讓它融入底色。</li></ul><ul id="408c3007-814f-80cc-bf01-c4377f251106" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留底部花海，形成畫面的視覺基底。</li></ul><ul id="408c3007-814f-80c1-a889-cae901095258" class="bulleted-list" dir="auto"><li style="list-style-type:disc">加入不同大小與色調的太陽花，避免花朵過度整齊、單調。</li></ul><ul id="408c3007-814f-806a-984f-c627fb4bddc6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">在左上角加入蝴蝶、白花與透明度較低的小花叢，增加裝飾層次。</li></ul><ul id="408c3007-814f-8071-b495-fc1576571133" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留中央的大面積留白，預留主標題的位置。</li></ul><h4 id="408c3007-814f-801d-a506-d792c143b2df" class="" dir="auto">後續可以調整的地方</h4><ol type="1" id="408c3007-814f-8074-9673-f3f175d770ed" class="numbered-list" start="1" dir="auto"><li><strong>背景條紋：</strong> 確認條紋不會比花朵更搶眼。</li></ol><ol type="1" id="408c3007-814f-8053-b689-fd9391aabf48" class="numbered-list" start="2" dir="auto"><li><strong>左上角裝飾：</strong> 適度簡化或降低小花叢的存在感，避免元素過度集中。</li></ol><ol type="1" id="408c3007-814f-8061-a9f2-c18536f3c938" class="numbered-list" start="3" dir="auto"><li><strong>花朵層次：</strong> 讓部分太陽花被其他花朵稍微遮擋，增加前後關係。</li></ol><ol type="1" id="408c3007-814f-80f4-a97b-ca6bdafd9172" class="numbered-list" start="4" dir="auto"><li><strong>主標題位置：</strong> 將文字放在中央稍微偏上的位置，避免與底部花海互相競爭。</li></ol><h4 id="408c3007-814f-8077-a85e-d3b9485e978f" class="" dir="auto">主標題的思考</h4><p id="408c3007-814f-809d-898a-fb68eed1adb0" class="" dir="auto">曾考慮使用 <code>sunshine</code> 作為唯一的主標題。</p><p id="408c3007-814f-80d6-a06c-e21d29c0a4d8" class="" dir="auto">這個詞能呼應陽光、太陽花與溫暖的氛圍。只保留一個主標題，可以讓文字成為留白中的焦點，不需要為了填滿空間而增加其他文字。</p><p id="408c3007-814f-80fe-be87-e97fb67c5a56" class="" dir="auto"><strong>這張作品的學習重點：</strong></p><p id="408c3007-814f-80cd-89dd-ea89c22af812" class="" dir="auto">如何利用留白、不同大小的花朵與低飽和度背景，建立柔和又有層次的構圖。</p><hr id="408c3007-814f-8048-b188-c8add3752317" dir="auto"/><h3 id="408c3007-814f-805d-bc8a-e5ce6179eddc" class="" dir="auto">作品二：狗狗生日賀卡 🐶</h3><figure id="408c3007-814f-80d7-b1e7-d1a05874efb2" class="image" data-notion-image="%E4%B8%B8%E9%86%AC_(1).png" dir="ltr"><a href="%E4%B8%B8%E9%86%AC_(1).png"><img style="width:704px" src="%E4%B8%B8%E9%86%AC_(1).png"/></a></figure><h4 id="408c3007-814f-80f5-be69-e80bf8ca131b" class="" dir="auto">設計概念</h4><p id="408c3007-814f-801b-84e3-c9c5f1fabe27" class="" dir="auto">以淡黃色為背景，搭配鼠尾草綠文字、米棕色的大圓弧，以及狗掌、骨頭等圖示，再加入自己家裡的狗狗照片。</p><p id="408c3007-814f-8015-907e-f7343858950a" class="" dir="auto">我也嘗試使用平板描邊與去背，讓照片能融入平面設計之中。</p><p id="408c3007-814f-80e2-8760-e8ab20db2d6e" class="" dir="auto">整體希望呈現可愛、活潑、溫暖，而且具有個人紀念意義的生日賀卡。</p><h4 id="408c3007-814f-80ce-87ca-f7243d2765e2" class="" dir="auto">已經嘗試的設計方法</h4><ul id="408c3007-814f-80da-bd59-d56b5656b40b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">利用淡黃色作為主色，建立溫暖的整體氛圍。</li></ul><ul id="408c3007-814f-802f-8067-c728e065c4eb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用綠色作為文字強調色，讓名字與祝福語更突出。</li></ul><ul id="408c3007-814f-80bd-b54b-f2ade7744802" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用米棕色大圓弧作為底部的視覺基底。</li></ul><ul id="408c3007-814f-80d4-8c3d-d5eaa14b1fc8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">加入狗掌與骨頭，讓觀者快速理解寵物主題。</li></ul><ul id="408c3007-814f-80bc-ad7a-e6ed662ddaed" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將狗狗照片去背並加上白色描邊，形成貼紙般的效果。</li></ul><ul id="408c3007-814f-8036-abd9-c233fd681c4c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將畫面分成上方資訊區與下方主視覺區。</li></ul><h4 id="408c3007-814f-8064-a394-ea17aa67ee68" class="" dir="auto">後續可以調整的地方</h4><ol type="1" id="408c3007-814f-8099-b016-c3b7218cfd93" class="numbered-list" start="1" dir="auto"><li><strong>文字層級：</strong> 讓主標題、祝福語與生日文字之間有明確的大小差異。</li></ol><ol type="1" id="408c3007-814f-80ee-8520-ed8d5306528d" class="numbered-list" start="2" dir="auto"><li><strong>狗狗照片：</strong> 確認去背邊緣、描邊粗細與照片清晰度。</li></ol><ol type="1" id="408c3007-814f-80e8-9016-e551ba6594d2" class="numbered-list" start="3" dir="auto"><li><strong>照片排列：</strong> 可以利用大小或高度差，增加畫面的變化。</li></ol><ol type="1" id="408c3007-814f-8021-bd06-f89c539abde2" class="numbered-list" start="4" dir="auto"><li><strong>裝飾與照片的融合：</strong> 透過一致的色彩、圓潤的造型或相近的視覺語言，讓照片與扁平化圖示更協調。</li></ol><ol type="1" id="408c3007-814f-800b-9e81-e99744e0500a" class="numbered-list" start="5" dir="auto"><li><strong>畫面裁切：</strong> 如果狗狗身體刻意延伸到畫面外，要確認這是有意識的滿版設計，而不是不小心被裁切。</li></ol><p id="408c3007-814f-80ff-864f-d205be7241ad" class="" dir="auto"><strong>這張作品的學習重點：</strong></p><p id="408c3007-814f-8074-bbb5-cb2fa7564f05" class="" dir="auto">如何讓文字、圖示、照片與配色共同服務於特定情境，而不是各自獨立存在。</p><h2 id="408c3007-814f-800e-b4b0-e3d70999f433" class="" dir="auto">四、兩張作品的共同設計原則</h2><table id="408c3007-814f-80a4-8540-ceb4a878a0e3" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="408c3007-814f-8061-b273-d49d1d4be46c" dir="ltr"><th id="I`Pq" class="simple-table-header-color simple-table-header">設計面向</th><th id="BrKM" class="simple-table-header-color simple-table-header">太陽花設計</th><th id="Vg\k" class="simple-table-header-color simple-table-header">狗狗生日賀卡</th></tr></thead><tbody><tr id="408c3007-814f-8037-b525-f83ce3c62aa0" dir="ltr"><td id="I`Pq" class="">整體氛圍</td><td id="BrKM" class="">柔和、浪漫、自然</td><td id="Vg\k" class="">可愛、活潑、溫暖</td></tr><tr id="408c3007-814f-8094-acb4-d5ac93d914db" dir="ltr"><td id="I`Pq" class="">主要元素</td><td id="BrKM" class="">太陽花、白花、蝴蝶</td><td id="Vg\k" class="">狗狗照片、狗掌、骨頭</td></tr><tr id="408c3007-814f-80a5-9aa2-c3d30013512d" dir="ltr"><td id="I`Pq" class="">留白作用</td><td id="BrKM" class="">突顯中央主標題</td><td id="Vg\k" class="">區分文字區與照片區</td></tr><tr id="408c3007-814f-8056-a618-e11867bf8086" dir="ltr"><td id="I`Pq" class="">大小變化</td><td id="BrKM" class="">讓花朵更自然、有層次</td><td id="Vg\k" class="">建立主標題與照片的主次</td></tr><tr id="408c3007-814f-800c-885f-c3972683d0a2" dir="ltr"><td id="I`Pq" class="">色彩作用</td><td id="BrKM" class="">統一淡黃色花園氛圍</td><td id="Vg\k" class="">連結背景、圖示與狗狗毛色</td></tr><tr id="408c3007-814f-805b-bc6c-f326d34e8906" dir="ltr"><td id="I`Pq" class="">後續優化</td><td id="BrKM" class="">調整花朵密度與前後關係</td><td id="Vg\k" class="">調整文字層級與照片排列</td></tr></tbody></table><p id="408c3007-814f-806a-aa22-dd16a121359a" class="" dir="auto">兩張作品的風格雖然不同，但都需要注意相同的原則：<strong>每個元素都應該有自己的角色，並且與整體主題產生關係。</strong></p><h2 id="408c3007-814f-802a-b8a6-d0281f62c2b8" class="" dir="auto">五、今日學習心得</h2><p id="408c3007-814f-8053-9a5b-e58d5cf88fe1" class="" dir="auto">今天透過和 AI 討論，我開始注意到，設計不只是選擇好看的元素，還需要思考空間配置、視覺重量、元素大小，以及每個物件和整體情境之間的關係。</p><p id="408c3007-814f-80e5-b100-eb124d425136" class="" dir="auto">例如，在太陽花設計中，我學到當底部的花叢已經很豐富時，上方就可以保留更多留白，不必為了填滿空間而繼續增加裝飾。我也開始理解，畫面不需要上下對稱，只要透過不同元素的大小、顏色與位置，讓視覺有輕有重，就能形成平衡。</p><p id="408c3007-814f-8012-9d8b-d9f1a2753209" class="" dir="auto">在狗狗生日賀卡中，我則進一步思考如何讓字體、圖示、照片與配色符合生日賀卡的情境，也需要考慮它們是否互相協調，以及主標題是否足夠突出。製作前也有先幫家裡的狗狗照片描繪白邊，讓視覺上能更豐富~</p><p id="408c3007-814f-8032-86a4-fb5b5c30a71a" class="" dir="auto">這次討論讓我發現，<strong>設計並不是把元素放滿，而是知道什麼時候應該增加、什麼時候應該減少，以及如何讓每個元素發揮作用。</strong></p><p id="408c3007-814f-80e6-a2c9-d7149a0249de" class="" dir="auto">之後在製作作品時，我希望自己能先確定主題與視覺焦點，再安排其他元素，並透過留白、大小差異與色彩搭配，讓作品不只好看，也能更清楚地傳達想呈現的情緒與情境。</p><h2 id="408c3007-814f-8044-a65b-c48fdcc1f368" class="" dir="auto"></h2></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
