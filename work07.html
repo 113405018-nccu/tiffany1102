@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>金星設計獎觀摩與作品發想｜從得獎作品分析到市場裡的好厝邊</title><meta name="data-notion-page-icon" content="🍠"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%8D%A0%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="416c3007-814f-806e-aafd-e7386c10b4c1" class="page sans" data-notion-page-icon="🍠"><header><div class="page-header-icon undefined"><span class="icon" data-emoji="🍠"></span></div><h1 class="page-title" dir="auto">金星設計獎觀摩與作品發想｜從得獎作品分析到市場裡的好厝邊</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="416c3007-814f-8017-977e-f2eca355716d" class="" dir="auto">與AI討論連結: <a href="https://chatgpt.com/share/6af6013f-34f0-83e8-96ed-5393bcac9ef6">https://chatgpt.com/share/6af6013f-34f0-83e8-96ed-5393bcac9ef6</a></p><p id="416c3007-814f-805b-beb3-e97b6ff2e8db" class="" dir="auto">圖卡:</p><figure id="416c3007-814f-8077-9eff-e9218063184d" class="image" data-notion-image="%E5%B8%82%E5%A0%B4%E8%A3%A1%E7%9A%84%E5%A5%BD%E5%8E%9D%E9%82%8A%E5%93%81%E7%89%8C%E6%8F%90%E6%A1%88.png" dir="ltr"><a href="%E5%B8%82%E5%A0%B4%E8%A3%A1%E7%9A%84%E5%A5%BD%E5%8E%9D%E9%82%8A%E5%93%81%E7%89%8C%E6%8F%90%E6%A1%88.png"><img style="width:703.9874877929688px" src="%E5%B8%82%E5%A0%B4%E8%A3%A1%E7%9A%84%E5%A5%BD%E5%8E%9D%E9%82%8A%E5%93%81%E7%89%8C%E6%8F%90%E6%A1%88.png"/></a></figure><hr id="416c3007-814f-806d-900c-fc157e6f3aec" dir="auto"/><h1 id="416c3007-814f-8080-8f7f-d546d62ed8aa" class="" dir="auto">一、認識比賽｜TAIWAN T-STAR 台灣金星設計獎</h1><h2 id="416c3007-814f-80fa-bdc9-fd39b3efdd15" class="" dir="auto">1. 比賽介紹</h2><p id="416c3007-814f-80c1-aef3-c7ab3610829f" class="" dir="auto">台灣金星設計獎（TAIWAN T-STAR）是一項鼓勵台灣設計創作、展現設計能量的競賽，涵蓋不同設計領域，讓設計師透過作品呈現創意、視覺表現與實際應用能力。</p><p id="416c3007-814f-80af-8c80-c07769b54eeb" class="" dir="auto">這次觀察比賽的目的，不只是想了解得獎作品長什麼樣子，也希望透過實際案例，認識設計作品從概念發想到完整呈現的過程。</p><h2 id="416c3007-814f-8030-9e29-c5d0730dad5e" class="" dir="auto">2. 核心評選方向</h2><p id="416c3007-814f-807b-a5bf-ebcc4b455253" class="" dir="auto">我們一開始討論到，設計作品除了外觀美感，也需要考慮背後的概念、創意與實際執行。</p><p id="416c3007-814f-80d1-9cb1-dcc3fed03201" class="" dir="auto">整理出四個共同的評估面向：</p><table id="416c3007-814f-807b-876e-c1bcd2b810ef" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="416c3007-814f-804b-9342-d28c797f4209" dir="ltr"><th id="~F_R" class="simple-table-header-color simple-table-header">評選面向</th><th id="lqX}" class="simple-table-header-color simple-table-header">主要觀察重點</th><th id="gN{}" class="simple-table-header-color simple-table-header">可以思考的問題</th></tr></thead><tbody><tr id="416c3007-814f-8089-9ae2-dcbd7b5dcc95" dir="ltr"><td id="~F_R" class="">美感性</td><td id="lqX}" class="">色彩、字體、構圖、視覺呈現</td><td id="gN{}" class="">整體視覺是否協調、有吸引力？</td></tr><tr id="416c3007-814f-80b6-bacb-e6121db760e4" dir="ltr"><td id="~F_R" class="">創意性</td><td id="lqX}" class="">概念發想、設計巧思、差異化</td><td id="gN{}" class="">是否有自己的想法，而非只是套用既有形式？</td></tr><tr id="416c3007-814f-803a-ad99-c6378fada733" dir="ltr"><td id="~F_R" class="">應用性</td><td id="lqX}" class="">實際使用情境、功能與延伸</td><td id="gN{}" class="">設計是否能真正應用在生活或商品上？</td></tr><tr id="416c3007-814f-808f-8cef-f6b1ef34c08b" dir="ltr"><td id="~F_R" class="">技術性</td><td id="lqX}" class="">設計執行、材質、製作與完成度</td><td id="gN{}" class="">是否能將想法完整且合理地實現？</td></tr></tbody></table><p id="416c3007-814f-8092-932b-e851bb32e9dc" class="" dir="auto">以上是我們討論時整理的共同觀察方向，並非官方公布的評分權重；各類別的實際評選細節仍應以當屆競賽簡章為準。</p><h2 id="416c3007-814f-8063-b97a-e0454a0f1f50" class="" dir="auto">3. 不同設計類別的觀察重點</h2><table id="416c3007-814f-8096-9da7-d1cd89c184c2" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="416c3007-814f-8084-b335-c5117f6fe709" dir="ltr"><th id="&gt;qVy" class="simple-table-header-color simple-table-header">設計類別</th><th id="Vj}W" class="simple-table-header-color simple-table-header">主要設計內容</th><th id="JEx;" class="simple-table-header-color simple-table-header">需要思考的重點</th></tr></thead><tbody><tr id="416c3007-814f-80cf-b32a-c78252277612" dir="ltr"><td id="&gt;qVy" class="">大眾零售商品包裝設計類</td><td id="Vj}W" class="">一般零售商品包裝</td><td id="JEx;" class="">商品定位、包裝結構、材質、視覺辨識</td></tr><tr id="416c3007-814f-80c0-989e-de9d8c80d090" dir="ltr"><td id="&gt;qVy" class="">禮品包裝設計類</td><td id="Vj}W" class="">伴手禮、禮盒等包裝</td><td id="JEx;" class="">禮品特色、整體體驗、包裝與內容物的關係</td></tr><tr id="416c3007-814f-8066-a6e4-e8618c416f16" dir="ltr"><td id="&gt;qVy" class="">平面設計類</td><td id="Vj}W" class="">平面視覺與相關設計</td><td id="JEx;" class="">構圖、字體、色彩、資訊傳達</td></tr><tr id="416c3007-814f-807d-a4f4-e1fa70f49ed0" dir="ltr"><td id="&gt;qVy" class="">識別設計類</td><td id="Vj}W" class="">品牌識別、視覺識別系統</td><td id="JEx;" class="">品牌概念、識別性、一致性與延伸應用</td></tr><tr id="416c3007-814f-806b-8c25-c0029be8c98f" dir="ltr"><td id="&gt;qVy" class="">海報設計類</td><td id="Vj}W" class="">海報與相關視覺傳達</td><td id="JEx;" class="">主題表現、視覺層級、訊息傳達</td></tr><tr id="416c3007-814f-80a8-b03b-cc6ff876533d" dir="ltr"><td id="&gt;qVy" class="">插畫 IP 設計類</td><td id="Vj}W" class="">插畫、角色、繪本、遊戲插畫、IP、LINE 貼圖等</td><td id="JEx;" class="">角色特色、創意概念、視覺風格、系列發展與應用</td></tr></tbody></table><h2 id="416c3007-814f-80ec-95de-ce5056f71fe2" class="" dir="auto">4. 金星設計獎與自己的興趣</h2><p id="416c3007-814f-8091-a3fc-c4ce142cabbb" class="" dir="auto">透過前面的討論，我發現自己對設計的興趣不只是畫出好看的圖，而是喜歡觀察作品背後的設計邏輯。</p><p id="416c3007-814f-80c6-94e2-ddd06bf20404" class="" dir="auto">例如：</p><ul id="416c3007-814f-808a-9e8b-e831d11f4d4e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">為什麼設計師選擇這樣的顏色？</li></ul><ul id="416c3007-814f-8020-b800-ce5f8a79a5a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">為什麼使用這種字體？</li></ul><ul id="416c3007-814f-807a-847c-e86967f7b166" class="bulleted-list" dir="auto"><li style="list-style-type:disc">為什麼某些元素需要重複出現？</li></ul><ul id="416c3007-814f-8059-9177-e3d7bf5c5085" class="bulleted-list" dir="auto"><li style="list-style-type:disc">如何讓不同元素形成一致的視覺風格？</li></ul><ul id="416c3007-814f-8086-b1b3-f0a94d53791c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">一個設計概念如何延伸成完整的品牌或商品？</li></ul><p id="416c3007-814f-8042-8f80-e67ebdbab06b" class="" dir="auto">自己也比較喜歡從作品中提取設計原則，再轉化成自己的創作，而不是單純模仿別人的外觀。</p><h3 id="416c3007-814f-8083-8621-f54f8075f0d1" class="" dir="auto">目前適合探索的方向</h3><ul id="416c3007-814f-8068-8c36-d1453966a691" class="bulleted-list" dir="auto"><li style="list-style-type:disc">插畫 IP：從角色、故事與視覺風格開始建立作品。</li></ul><ul id="416c3007-814f-805d-a663-c743f5385e8f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">平面設計：練習構圖、色彩、字體與視覺層級。</li></ul><ul id="416c3007-814f-808f-b319-c2b2e55748d0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">識別設計：思考如何讓一個概念發展成完整的視覺系統。</li></ul><ul id="416c3007-814f-80d2-9f8a-fd65c489c229" class="bulleted-list" dir="auto"><li style="list-style-type:disc">包裝設計：將插畫或品牌概念實際應用到商品上。</li></ul><p id="416c3007-814f-801e-8667-c79386c0cf3a" class="" dir="auto"><strong>目前的參賽方向：以插畫 IP 設計為核心，再搭配實際商品包裝作為延伸應用。</strong></p><hr id="416c3007-814f-8026-9006-cd739d424b42" dir="auto"/><h1 id="416c3007-814f-8048-b646-d5185564e906" class="" dir="auto">二、得獎作品觀摩｜2024 金星設計獎金獎《梅子跳舞》</h1><h2 id="416c3007-814f-8013-80bb-ce80ebd9ed84" class="" dir="auto">1. 作品基本資料</h2><ul id="416c3007-814f-802f-b370-fd5ba52851ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">設計單位：麥傑廣告</li></ul><ul id="416c3007-814f-8076-a013-dd5bfdd2abf8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">設計者：陳伊妗、陳貞妙、陳秦國、陳進東</li></ul><ul id="416c3007-814f-80d9-b7ae-d5c8e71e5664" class="bulleted-list" dir="auto"><li style="list-style-type:disc">獎項：2024 金星設計獎金獎</li></ul><ul id="416c3007-814f-804d-a617-cb3fccf74aa8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">類別：社會組・插畫 IP 設計類</li></ul><h2 id="416c3007-814f-8033-8f02-f09e3b0d2207" class="" dir="auto">2. 第一印象</h2><p id="416c3007-814f-807c-89f4-e84981753e17" class="" dir="auto">這件作品最吸引我的地方，是它並沒有使用非常複雜的圖像，而是透過大量梅子角色、簡單的手繪線條和不同姿勢，創造出活潑、有趣的視覺效果。</p><p id="416c3007-814f-8028-9a23-fb3d7efc6bcf" class="" dir="auto">每顆梅子都有一點不同，但放在一起又能形成完整的系列感。</p><p id="416c3007-814f-8036-b4e1-f3ace2674850" class="" dir="auto">我覺得它最值得觀察的地方，是如何運用簡單的元素，就讓角色變得有趣且具有辨識度。</p><h2 id="416c3007-814f-8088-9d7e-fb65ce1e15bc" class="" dir="auto">3. 視覺設計分析</h2><h3 id="416c3007-814f-8035-81ac-e0be1188397c" class="" dir="auto">（1）色彩規劃</h3><ul id="416c3007-814f-80a1-a451-d3ef885da4b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用綠色、黃色、橘色等色彩變化呈現梅子。</li></ul><ul id="416c3007-814f-8054-a0ed-cf1f89e11f16" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓角色之間有不同的視覺變化，不會因為重複出現而顯得單調。</li></ul><ul id="416c3007-814f-8076-af88-c9d25b291bac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">背景相對簡潔，使角色成為主要視覺焦點。</li></ul><p id="416c3007-814f-80e0-94e6-f46893a0b701" class="" dir="auto"><strong>設計效果：</strong> 利用色彩變化增加活潑感，同時保留整體畫面的簡潔。</p><h3 id="416c3007-814f-8043-a44b-fd0a74a0f1e6" class="" dir="auto">（2）圖像與線條</h3><ul id="416c3007-814f-8004-bcc6-f7f7c9e50d55" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將梅子擬人化，加入手腳和表情。</li></ul><ul id="416c3007-814f-80d8-9694-eeba586555d0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用簡單的手繪線條，讓角色具有親切感。</li></ul><ul id="416c3007-814f-8018-ac2e-e575613309f6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過不同姿勢呈現跳舞的動態。</li></ul><p id="416c3007-814f-8080-aa2f-f148c74341b3" class="" dir="auto"><strong>設計效果：</strong> 讓原本普通的水果具有個性，也讓靜態插畫產生動態感。</p><h3 id="416c3007-814f-807b-b449-f6f861e2aeb8" class="" dir="auto">（3）字體設計</h3><ul id="416c3007-814f-80fd-8337-ead9d37630cb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">英文字樣 DANCING PLUM 作為作品的文字識別。</li></ul><ul id="416c3007-814f-80ee-b99e-d5677b787fd8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字體具有明顯的視覺個性，與插畫角色形成搭配。</li></ul><ul id="416c3007-814f-80ad-8771-ebcf1ad0a841" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文字與圖像共同傳達作品主題。</li></ul><p id="416c3007-814f-8015-ac48-c6c57a45e8b4" class="" dir="auto"><strong>設計效果：</strong> 讓文字不只是補充資訊，也成為整體視覺的一部分。</p><h3 id="416c3007-814f-80bf-be17-d25a11152ba9" class="" dir="auto">（4）版面構圖與視覺層級</h3><ul id="416c3007-814f-8095-a3e7-ebda21db2ba0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過多個梅子角色重複排列，建立畫面豐富度。</li></ul><ul id="416c3007-814f-8074-b2d0-d13370627a98" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同角色的姿勢與大小變化，避免畫面過於制式。</li></ul><ul id="416c3007-814f-8056-9c54-f5e57bf05102" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文字與角色形成主次關係，讓觀者可以快速理解作品主題。</li></ul><p id="416c3007-814f-806f-b0c0-eeaf7e14b4d2" class="" dir="auto"><strong>設計效果：</strong> 利用重複、變化與主次安排，讓畫面既豐富又不失焦點。</p><h2 id="416c3007-814f-8019-a55a-ce8af2165b09" class="" dir="auto">4. 從作品提取的設計原則</h2><table id="416c3007-814f-8042-8c0b-f17522842682" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="416c3007-814f-80dd-b285-ee3b961a8c38" dir="ltr"><th id="tyJ;" class="simple-table-header-color simple-table-header">觀察到的元素</th><th id="r&lt;Md" class="simple-table-header-color simple-table-header">背後的設計原則</th><th id="moMN" class="simple-table-header-color simple-table-header">可以如何運用</th></tr></thead><tbody><tr id="416c3007-814f-8027-a6a7-c4935202750f" dir="ltr"><td id="tyJ;" class="">多個梅子角色</td><td id="r&lt;Md" class="">重複與變化</td><td id="moMN" class="">讓同一角色出現不同姿勢</td></tr><tr id="416c3007-814f-80af-84c2-f34bc6351121" dir="ltr"><td id="tyJ;" class="">簡單的手繪線條</td><td id="r&lt;Md" class="">簡化與親切感</td><td id="moMN" class="">降低角色造型複雜度</td></tr><tr id="416c3007-814f-80c7-89e5-d0ca15864a53" dir="ltr"><td id="tyJ;" class="">水果擬人化</td><td id="r&lt;Md" class="">賦予個性</td><td id="moMN" class="">讓食物具有表情和故事</td></tr><tr id="416c3007-814f-80f5-a76c-cf626d1e625e" dir="ltr"><td id="tyJ;" class="">不同顏色的梅子</td><td id="r&lt;Md" class="">色彩變化</td><td id="moMN" class="">依照角色或商品設定色彩</td></tr><tr id="416c3007-814f-80ac-b3ea-c3325473720e" dir="ltr"><td id="tyJ;" class="">簡潔背景</td><td id="r&lt;Md" class="">主體突出</td><td id="moMN" class="">避免裝飾元素搶走焦點</td></tr></tbody></table><h3 id="416c3007-814f-800b-9d95-c2f50295153b" class="" dir="auto">自己的觀察與心得</h3><p id="416c3007-814f-8025-8841-e3a5c5358802" class="" dir="auto">我覺得這件作品最值得學習的地方，是它沒有刻意堆疊很多元素，而是透過簡單的梅子造型、手繪線條和重複變化，就能讓畫面變得很生動。</p><p id="416c3007-814f-80d8-a0fc-e9576367a0a2" class="" dir="auto">這讓我發現，角色設計不一定要非常複雜，重點是能不能透過簡單的造型與表情，讓角色具有辨識度和個性。</p><hr id="416c3007-814f-80d2-b2c9-ea58d7ac7906" dir="auto"/><h1 id="416c3007-814f-8086-a5fa-db82ee05d9e1" class="" dir="auto">三、從得獎作品到自己的發想</h1><h2 id="416c3007-814f-809e-8199-ca03d23e1eb3" class="" dir="auto">1. 提取《梅子跳舞》的設計手法</h2><p id="416c3007-814f-804a-a540-e179cf4c8f81" class="" dir="auto">觀察完《梅子跳舞》後，我開始思考：如果使用類似的設計方式，還有哪些題材可以發展？</p><p id="416c3007-814f-8050-9385-c192df9310bd" class="" dir="auto">希望保留以下幾個設計手法：</p><ol type="1" id="416c3007-814f-80e7-b63e-c82df5ce776c" class="numbered-list" start="1" dir="auto"><li><strong>食物擬人化：</strong> 讓食物擁有表情、手腳與個性。</li></ol><ol type="1" id="416c3007-814f-8042-a5d5-e2f29e0878e6" class="numbered-list" start="2" dir="auto"><li><strong>簡單手繪線條：</strong> 保留自然、親切的感覺。</li></ol><ol type="1" id="416c3007-814f-8077-ae06-c3e797d2708c" class="numbered-list" start="3" dir="auto"><li><strong>重複與變化：</strong> 讓同一角色出現不同表情和姿勢。</li></ol><ol type="1" id="416c3007-814f-809c-ae9f-d8843f414b4c" class="numbered-list" start="4" dir="auto"><li><strong>系列化設計：</strong> 讓不同角色放在一起時，仍然具有一致性。</li></ol><p id="416c3007-814f-80d5-92bf-e05091781fb5" class="" dir="auto">這次的重點不是複製梅子的造型或排列方式，而是學習它如何透過簡單元素建立角色特色，再將這些原則運用到不同主題。</p><h2 id="416c3007-814f-8020-9cd6-dc1fe010aa82" class="" dir="auto">2. 初步發想方向</h2><p id="416c3007-814f-8088-8d54-dd2c4335f913" class="" dir="auto">曾經討論過以下幾個方向：</p><table id="416c3007-814f-8041-86b3-cea4efa2f6ef" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="416c3007-814f-8088-a6ed-d9e6d6ea5a5e" dir="ltr"><th id="kwLO" class="simple-table-header-color simple-table-header">主題</th><th id="~{gN" class="simple-table-header-color simple-table-header">發想概念</th></tr></thead><tbody><tr id="416c3007-814f-80fa-a0ef-c08cd9559397" dir="ltr"><td id="kwLO" class="">茶葉的生活日常</td><td id="~{gN" class="">將茶葉變成有個性的角色</td></tr><tr id="416c3007-814f-8077-b5be-c9018ad67419" dir="ltr"><td id="kwLO" class="">台灣水果運動會</td><td id="~{gN" class="">不同水果參加各種運動</td></tr><tr id="416c3007-814f-8065-af6a-e873065f8c29" dir="ltr"><td id="kwLO" class="">市場裡的好厝邊</td><td id="~{gN" class="">將傳統市場食物變成鄰居</td></tr><tr id="416c3007-814f-80e1-8619-fcfe0604b62f" dir="ltr"><td id="kwLO" class="">文具出任務</td><td id="~{gN" class="">讓文具變成有職業和個性的角色</td></tr><tr id="416c3007-814f-8038-b7f9-e2574082cc81" dir="ltr"><td id="kwLO" class="">雲朵心情日記</td><td id="~{gN" class="">透過雲朵表情呈現不同心情</td></tr></tbody></table><h3 id="416c3007-814f-804b-81b8-c74c2661c11e" class="" dir="auto">最後選擇：市場裡的好厝邊</h3><p id="416c3007-814f-80d4-99c8-d972174fe663" class="" dir="auto">我選擇台灣傳統市場與小吃作為主題，主要是因為市場裡有很多熟悉的食物，也有濃厚的生活感。</p><p id="416c3007-814f-8027-a78f-db73e1a834a0" class="" dir="auto">如果把這些食物轉化成可愛的小角色，應該可以創造出一個有趣又親切的插畫世界。</p><hr id="416c3007-814f-8072-a4f9-f8289bb4dba3" dir="auto"/><h1 id="416c3007-814f-80da-aa1c-ef08acb54998" class="" dir="auto">四、品牌定位｜市場裡的好厝邊</h1><h2 id="416c3007-814f-80ad-b0e4-c40a45fe522f" class="" dir="auto">1. 品牌基本設定</h2><p id="416c3007-814f-8093-a6b7-f43017ec5b96" class="" dir="auto"><strong>品牌名稱：市場裡的好厝邊</strong></p><p id="416c3007-814f-80b5-9a41-c67a78e167b2" class="" dir="auto">英文名稱：MARKET NEIGHBORS</p><p id="416c3007-814f-8099-8582-f85d839feeba" class="" dir="auto"><strong>品牌主張：把日常的小食物，變成生活裡的大陪伴。</strong></p><p id="416c3007-814f-8022-825a-c38380f40594" class="" dir="auto">以台灣傳統市場為靈感，將熟悉的食物轉化成可愛、療癒的小居民，透過角色插畫與商品包裝，讓平凡的日常點心多一點溫度與陪伴感。</p><h2 id="416c3007-814f-804a-b9ef-f9bcb116b500" class="" dir="auto">2. 品牌定位</h2><table id="416c3007-814f-800e-ad70-ece9e194c1d0" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="416c3007-814f-806f-9da1-dec6bc3741fe" dir="ltr"><th id="uIJQ" class="simple-table-header-color simple-table-header">項目</th><th id="jIll" class="simple-table-header-color simple-table-header">定義</th></tr></thead><tbody><tr id="416c3007-814f-80d1-977b-d3f10b9668a7" dir="ltr"><td id="uIJQ" class="">品牌類型</td><td id="jIll" class="">台灣傳統市場 × 食物插畫 IP</td></tr><tr id="416c3007-814f-8021-b6cf-dd2d89eea3f0" dir="ltr"><td id="uIJQ" class="">核心受眾</td><td id="jIll" class="">喜歡可愛插畫、療癒小物與台灣生活文化的年輕族群</td></tr><tr id="416c3007-814f-803a-a01e-f44aa3b210de" dir="ltr"><td id="uIJQ" class="">品牌個性</td><td id="jIll" class="">親切、溫暖、單純、有點俏皮</td></tr><tr id="416c3007-814f-80ba-9d13-fbfd08e8b628" dir="ltr"><td id="uIJQ" class="">情感價值</td><td id="jIll" class="">陪伴感、熟悉感、日常中的小確幸</td></tr><tr id="416c3007-814f-80ff-b3b1-dcadc1e18445" dir="ltr"><td id="uIJQ" class="">主要應用</td><td id="jIll" class="">食品包裝、角色插畫、貼紙、明信片、伴手禮</td></tr></tbody></table><h2 id="416c3007-814f-80b5-ad07-cf64d6764285" class="" dir="auto">3. 品牌希望傳達的感受</h2><p id="416c3007-814f-800a-8bed-e81433b569d8" class="" dir="auto">選擇以「可愛、療癒」作為主要品牌情緒。</p><p id="416c3007-814f-802b-9553-d8c848c83cbd" class="" dir="auto">可以分成三個層次：</p><ul id="416c3007-814f-8063-8dd2-cc109883d291" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>可愛：</strong> 食物有表情、動作和個性，讓人看到會想多看一眼。</li></ul><ul id="416c3007-814f-8044-b079-eb3800fa126f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>療癒：</strong> 角色可以有疲倦、放空、害羞等日常情緒，帶給人放鬆感。</li></ul><ul id="416c3007-814f-80d4-a64a-fb81ca737864" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>親切：</strong> 像市場裡認識很久的鄰居，不會有距離感。</li></ul><p id="416c3007-814f-802e-af93-e42875b6a73d" class="" dir="auto">設計重點：讓角色不只是可愛的圖案，而是具有生活感、情緒與個性的居民。</p><hr id="416c3007-814f-803c-bfe2-cc814a5bc1e7" dir="auto"/><h1 id="416c3007-814f-80a7-8b0f-f57f2f2d8568" class="" dir="auto">五、核心故事｜一座住著食物居民的小市場</h1><h2 id="416c3007-814f-8033-a4db-f7da52577974" class="" dir="auto">1. 故事背景</h2><p id="416c3007-814f-8052-9186-ce6ac6b0f8a3" class="" dir="auto">在一座熱鬧又熟悉的台灣傳統市場裡，住著一群特別的小居民。</p><p id="416c3007-814f-8093-9ccd-f3f0ac3f0ec9" class="" dir="auto">他們有自己的個性，也有各自的生活習慣。有的喜歡熱鬧，有的慢吞吞，有的總是害羞地躲在角落。</p><p id="416c3007-814f-8006-ba20-cefa27df8ccf" class="" dir="auto">每天市場開門後，他們就開始自己的日常：互相打招呼、分享食物、幫忙整理攤位，偶爾也會因為一些小事而鬧出笑話。</p><p id="416c3007-814f-80fe-92a7-f75856aa6efb" class="" dir="auto">雖然每個居民都不太一樣，但他們都住在同一個市場裡，成為彼此熟悉的好厝邊。</p><h2 id="416c3007-814f-80c1-a62b-d6715ed912b6" class="" dir="auto">2. 品牌故事核心句</h2><blockquote id="416c3007-814f-8056-8be7-dbeb8c1ea877" class="" dir="auto">每個平凡的小日子，都有好厝邊陪你一起過。</blockquote><p id="416c3007-814f-802e-96fe-f4a708cf9085" class="" dir="auto">故事重點不是創造複雜的奇幻世界，而是把傳統市場中熟悉的生活場景，轉化成角色之間溫暖的小互動。</p><hr id="416c3007-814f-80bd-b230-c8cba3125d42" dir="auto"/><h1 id="416c3007-814f-8057-abb8-ebc679b5e0f6" class="" dir="auto">六、角色世界觀｜每個食物都有自己的小日子</h1><h2 id="416c3007-814f-807d-ab94-f775c69ece93" class="" dir="auto">1. 世界觀設定</h2><p id="416c3007-814f-80e9-b3d4-fe8b4c81e381" class="" dir="auto">把整個 IP 想像成一座「迷你食物市場」。</p><table id="416c3007-814f-8078-bc0c-d6aede20aca0" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="416c3007-814f-808e-bf3b-d1cb5831dbc2" dir="ltr"><th id="=]Vp" class="simple-table-header-color simple-table-header">設定</th><th id="@&gt;@o" class="simple-table-header-color simple-table-header">內容</th></tr></thead><tbody><tr id="416c3007-814f-806e-8bbb-ff46277fa166" dir="ltr"><td id="=]Vp" class="">角色來源</td><td id="@&gt;@o" class="">台灣常見食材、傳統點心</td></tr><tr id="416c3007-814f-8045-abab-f29c75dce3da" dir="ltr"><td id="=]Vp" class="">生活場景</td><td id="@&gt;@o" class="">市場攤位、走道、店門口、休息時間</td></tr><tr id="416c3007-814f-800e-966b-d789d985ac6d" dir="ltr"><td id="=]Vp" class="">角色關係</td><td id="@&gt;@o" class="">彼此是鄰居，會互相打招呼、分享日常、互相照顧</td></tr></tbody></table><p id="416c3007-814f-808a-aeff-e3baeeb555b6" class="" dir="auto">角色不一定都要是商品，也可以有一些只是市場裡的居民，讓整個世界觀更完整。</p><h2 id="416c3007-814f-8018-9158-e56605ad0c68" class="" dir="auto">2. 主角設定：地瓜仔</h2><p id="416c3007-814f-802d-84c0-df0641ad57a5" class="" dir="auto"><strong>角色定位：市場裡的小暖居民</strong></p><ul id="416c3007-814f-80ce-bb8c-e4c6355f43b8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">個性：溫和、慢熟、害羞，有一點天然呆。</li></ul><ul id="416c3007-814f-80d0-a628-ece945ac82aa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">喜好：曬太陽、窩在溫暖的地方、和朋友分享點心。</li></ul><ul id="416c3007-814f-8062-a481-d99d69be1597" class="bulleted-list" dir="auto"><li style="list-style-type:disc">外型：圓圓胖胖的地瓜身形，短短的手腳，簡單的五官。</li></ul><ul id="416c3007-814f-801a-ba1c-df3a7dceea2f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">代表情緒：滿足、放鬆、安心。</li></ul><h3 id="416c3007-814f-8090-97fd-df5fa9fe5f1a" class="" dir="auto">角色故事</h3><p id="416c3007-814f-8053-b43b-c8601d6b2c3f" class="" dir="auto">地瓜仔是一位喜歡慢慢生活的小居民。平常最喜歡待在市場裡溫暖的角落，曬曬太陽、看看大家忙碌的樣子。</p><p id="416c3007-814f-801e-90d8-edc4c64e8b1d" class="" dir="auto">他不太擅長表達自己，卻總是默默地陪伴身邊的朋友。偶爾也會把自己最喜歡的地瓜片分享給大家。</p><p id="416c3007-814f-80c6-be36-d3067cd182b4" class="" dir="auto">他的生活沒有什麼驚天動地的大事，但每一天都過得很踏實。</p><p id="416c3007-814f-80c7-a9c6-d5f3dc1cd306" class="" dir="auto"><strong>角色代表語：</strong></p><p id="416c3007-814f-809f-b437-d28ab8e80763" class="" dir="auto">「慢慢來，也是一件很幸福的事。」</p><h2 id="416c3007-814f-80c0-a559-de105c615ef7" class="" dir="auto">3. 地瓜仔的造型與動作發展</h2><p id="416c3007-814f-808d-b204-c9a0645bb6f8" class="" dir="auto">建議保留「完整地瓜」的外型，而不是直接畫成一片地瓜片，讓角色與商品之間形成有趣的關係。</p><table id="416c3007-814f-806e-875b-d011e88e6f0e" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="416c3007-814f-807d-bf82-cd9ed8374b36" dir="ltr"><th id="VKA]" class="simple-table-header-color simple-table-header">表情／動作</th><th id="IKrK" class="simple-table-header-color simple-table-header">傳達的個性</th></tr></thead><tbody><tr id="416c3007-814f-80cb-ab92-da0e0aa88f3b" dir="ltr"><td id="VKA]" class="">抱著地瓜片</td><td id="IKrK" class="">喜歡分享、滿足</td></tr><tr id="416c3007-814f-8089-a545-dc24b641de3a" dir="ltr"><td id="VKA]" class="">躺著曬太陽</td><td id="IKrK" class="">慵懶、放鬆</td></tr><tr id="416c3007-814f-801f-b625-ea6fe654b9c6" dir="ltr"><td id="VKA]" class="">害羞地探出頭</td><td id="IKrK" class="">慢熟、親切</td></tr><tr id="416c3007-814f-805d-91a8-d83e8c26d628" dir="ltr"><td id="VKA]" class="">開心地跳起來</td><td id="IKrK" class="">活潑、俏皮</td></tr><tr id="416c3007-814f-80d0-b370-d2efb9fecf5a" dir="ltr"><td id="VKA]" class="">睡眼惺忪</td><td id="IKrK" class="">療癒、生活感</td></tr></tbody></table><p id="416c3007-814f-80b9-a296-f27b7595f111" class="" dir="auto">未來可以應用在包裝正面、背面小插圖、貼紙及社群貼文。</p><h2 id="416c3007-814f-80e7-b9cc-feb4803ee212" class="" dir="auto">4. 其他市場居民（未來延伸）</h2><table id="416c3007-814f-8008-91ad-e407251a2749" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="416c3007-814f-8063-8209-cbcd1fa1cd63" dir="ltr"><th id="aX=H" class="simple-table-header-color simple-table-header">角色</th><th id="L&lt;{m" class="simple-table-header-color simple-table-header">個性設定</th><th id="U:u}" class="simple-table-header-color simple-table-header">代表商品</th></tr></thead><tbody><tr id="416c3007-814f-80d5-8d3b-e3d537c77400" dir="ltr"><td id="aX=H" class="">豆腐仔</td><td id="L&lt;{m" class="">溫柔、安靜，喜歡照顧別人</td><td id="U:u}" class="">豆腐相關點心</td></tr><tr id="416c3007-814f-807e-9504-fe78d98e4055" dir="ltr"><td id="aX=H" class="">丸丸</td><td id="L&lt;{m" class="">活潑、熱情，喜歡交朋友</td><td id="U:u}" class="">魚丸相關商品</td></tr><tr id="416c3007-814f-80df-9861-de6335de753f" dir="ltr"><td id="aX=H" class="">蘿蔔糕仔</td><td id="L&lt;{m" class="">穩重、可靠，做事慢慢來</td><td id="U:u}" class="">蘿蔔糕</td></tr><tr id="416c3007-814f-803f-98d7-da3437c2aec2" dir="ltr"><td id="aX=H" class="">蔥仔</td><td id="L&lt;{m" class="">愛聊天、好奇心強，是市場消息通</td><td id="U:u}" class="">蔥相關食品</td></tr></tbody></table><p id="416c3007-814f-80f8-8a6f-de36252dfd1a" class="" dir="auto">這些角色可以先作為世界觀中的居民，不需要第一階段就全部完成。</p><hr id="416c3007-814f-80dc-a9d0-cfd3a332f530" dir="auto"/><h1 id="416c3007-814f-80ae-a1a6-f84bff3388a7" class="" dir="auto">七、首發商品設計｜地瓜仔 × 地瓜片</h1><h2 id="416c3007-814f-803e-a23e-e2ad484b2d04" class="" dir="auto">1. 商品定位</h2><p id="416c3007-814f-80f7-b5bc-c25933e8f723" class="" dir="auto"><strong>商品名稱：地瓜仔的香甜日常</strong></p><p id="416c3007-814f-80fc-8d54-fecf2115ebee" class="" dir="auto">商品：台灣地瓜片</p><p id="416c3007-814f-8047-9f9b-d6739abb163e" class="" dir="auto">以地瓜仔作為包裝主角，透過角色與地瓜片互動，讓消費者一眼看出角色與商品的關係。</p><h2 id="416c3007-814f-8023-9f44-cd126f624368" class="" dir="auto">2. 包裝正面規劃</h2><ul id="416c3007-814f-809e-a372-fa99b63e4d10" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌 Logo：市場裡的好厝邊</li></ul><ul id="416c3007-814f-809d-955e-f9f3397b8823" class="bulleted-list" dir="auto"><li style="list-style-type:disc">主角插畫：地瓜仔抱著地瓜片</li></ul><ul id="416c3007-814f-8023-87cc-e3be12c27827" class="bulleted-list" dir="auto"><li style="list-style-type:disc">商品名稱：地瓜片</li></ul><ul id="416c3007-814f-80b2-af37-c8d108fe9379" class="bulleted-list" dir="auto"><li style="list-style-type:disc">英文名稱：SWEET POTATO CHIPS</li></ul><ul id="416c3007-814f-8032-9185-e24f393cb732" class="bulleted-list" dir="auto"><li style="list-style-type:disc">小標語：「今天也要好好吃點心！」</li></ul><h2 id="416c3007-814f-80d9-b593-c787bb3a334a" class="" dir="auto">3. 包裝背面規劃</h2><ul id="416c3007-814f-802a-ae9d-da7f8a87336b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">地瓜仔的小故事</li></ul><ul id="416c3007-814f-80de-9006-ec679c888261" class="bulleted-list" dir="auto"><li style="list-style-type:disc">角色表情與動作小插圖</li></ul><ul id="416c3007-814f-80b6-aee9-eb1b0cbea9f8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">商品資訊與食品標示預留區</li></ul><ul id="416c3007-814f-80a6-bb58-dd1f07c6d6cb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以加入市場小攤位等裝飾元素</li></ul><h2 id="416c3007-814f-80b6-9297-c44a0fb7fdca" class="" dir="auto">4. 包裝視覺方向</h2><table id="416c3007-814f-8037-804c-fa33e0d6f94e" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="416c3007-814f-8088-a8f5-dc7dbb3e012e" dir="ltr"><th id="|Uxe" class="simple-table-header-color simple-table-header">設計項目</th><th id="uNDM" class="simple-table-header-color simple-table-header">規劃</th></tr></thead><tbody><tr id="416c3007-814f-8093-9bef-e9409b8df257" dir="ltr"><td id="|Uxe" class="">主色調</td><td id="uNDM" class="">米白、地瓜紫棕、地瓜片金黃色</td></tr><tr id="416c3007-814f-8082-b718-e61ec3bcd615" dir="ltr"><td id="|Uxe" class="">輔助色</td><td id="uNDM" class="">暖橘、豆綠色</td></tr><tr id="416c3007-814f-807a-b76a-f86510de6fc8" dir="ltr"><td id="|Uxe" class="">插畫</td><td id="uNDM" class="">手繪線條、角色擬人化</td></tr><tr id="416c3007-814f-8044-8801-e5f28d3cf2c7" dir="ltr"><td id="|Uxe" class="">構圖</td><td id="uNDM" class="">角色與地瓜片互動</td></tr><tr id="416c3007-814f-80a4-98bd-e9a7f014014b" dir="ltr"><td id="|Uxe" class="">包裝形式</td><td id="uNDM" class="">立袋／夾鏈袋</td></tr></tbody></table><h2 id="416c3007-814f-8046-bc2d-fba95faf10a7" class="" dir="auto">5. 第一版包裝視覺觀察</h2><p id="416c3007-814f-8091-ad81-e94d1a1b3a0c" class="" dir="auto">透過第一版包裝概念圖，可以看到：</p><ul id="416c3007-814f-8085-99ea-c5a9024c9716" class="bulleted-list" dir="auto"><li style="list-style-type:disc">上方以品牌名稱與市場遮棚建立品牌識別。</li></ul><ul id="416c3007-814f-80e2-bfe1-e6aa364c2cc2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中間以地瓜仔作為主要視覺，讓角色成為包裝焦點。</li></ul><ul id="416c3007-814f-8013-b545-ebdadd722506" class="bulleted-list" dir="auto"><li style="list-style-type:disc">地瓜片與角色互動，建立角色與商品的連結。</li></ul><ul id="416c3007-814f-800c-8841-f6b0419d37f6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">背面加入角色故事、表情動作與商品資訊。</li></ul><ul id="416c3007-814f-804f-8695-c4d57bcc49e1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">左側可以延伸成角色表情與動作設定展示。</li></ul><h3 id="416c3007-814f-8002-8178-f18644dae0c7" class="" dir="auto">後續可調整方向</h3><ol type="1" id="416c3007-814f-80fa-86e5-f732f83c8c65" class="numbered-list" start="1" dir="auto"><li>地瓜仔的造型可以再簡化線條，提升角色辨識度。</li></ol><ol type="1" id="416c3007-814f-8048-89a0-c40bb4be18a8" class="numbered-list" start="2" dir="auto"><li>包裝正面的元素可以適度留白，避免角色和裝飾過多。</li></ol><ol type="1" id="416c3007-814f-80d4-924a-c29680c25c3d" class="numbered-list" start="3" dir="auto"><li>品牌名稱與商品名稱要有明確的視覺層級。</li></ol><ol type="1" id="416c3007-814f-8097-b82b-d2fbdd71e7a1" class="numbered-list" start="4" dir="auto"><li>角色要成為包裝的靈魂，而不是單純貼在包裝上的插畫。</li></ol><h3 id="416c3007-814f-8000-8648-e76df11edc47" class="" dir="auto">設計原則</h3><p id="416c3007-814f-80e3-bb8e-e91477c44bd6" class="" dir="auto"><strong>角色負責建立情感，商品負責傳達產品資訊。</strong></p><p id="416c3007-814f-80a1-bd91-e66a3e384fc1" class="" dir="auto">包裝不能只有地瓜仔很可愛，也要讓消費者清楚辨識這是一包地瓜片。</p><hr id="416c3007-814f-8028-8559-cbf39bf9c572" dir="auto"/><h1 id="416c3007-814f-809c-9240-e07ce6b55aa8" class="" dir="auto">八、延伸設計｜市場裡的好厝邊・點心禮盒</h1><h2 id="416c3007-814f-8057-8e1c-c1bf379d5c82" class="" dir="auto">1. 延伸發想</h2><p id="416c3007-814f-8023-a78e-f5988b0684a2" class="" dir="auto">後來進一步思考，如果不只推出單一地瓜片包裝，而是把不同的市場小夥伴都放進同一個禮盒裡，會不會更能完整呈現「市場裡的好厝邊」這個品牌概念？</p><p id="416c3007-814f-8015-8f4d-dd4a43828b2e" class="" dir="auto">因此延伸成：</p><p id="416c3007-814f-808f-9125-c165a178a6df" class="" dir="auto"><strong>市場裡的好厝邊・好厝邊點心舖</strong></p><p id="416c3007-814f-80b7-a7c7-e41eb57a62eb" class="" dir="auto">希望讓消費者打開禮盒時，就像走進一座迷你傳統市場，發現裡面住著不同的食物居民。</p><h2 id="416c3007-814f-805e-81f3-cf1ad0bd0985" class="" dir="auto">2. 禮盒概念</h2><p id="416c3007-814f-80d7-9e41-d30c136efc15" class="" dir="auto"><strong>把台灣傳統市場的熱鬧與人情味帶回家。</strong></p><p id="416c3007-814f-80f5-a7e5-f3fc1de73528" class="" dir="auto">禮盒外觀是一座迷你市場，裡面則放著不同角色代表的台灣點心。</p><p id="416c3007-814f-804d-b7b9-dfdb627d004e" class="" dir="auto">每一包點心都是一個小攤位，每個角色則是攤位裡的小老闆。</p><h2 id="416c3007-814f-80ca-8551-d63002c90521" class="" dir="auto">3. 禮盒外觀設計</h2><ul id="416c3007-814f-80af-b0a4-caa18f7e0d34" class="bulleted-list" dir="auto"><li style="list-style-type:disc">長方形手提禮盒。</li></ul><ul id="416c3007-814f-8072-9220-c83be477a520" class="bulleted-list" dir="auto"><li style="list-style-type:disc">搭配棉繩提把。</li></ul><ul id="416c3007-814f-8016-9596-c5f42706166e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">正面以市場攤位、遮棚、招牌作為主要元素。</li></ul><ul id="416c3007-814f-80a4-9905-dcd3d45d28bf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">地瓜仔、豆腐仔、蔥仔、花生糖小夥伴一起出場。</li></ul><ul id="416c3007-814f-8044-8fde-c37d94882765" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用米白、暖橘、地瓜紫棕、豆綠色，保留手繪插畫的溫度。</li></ul><h2 id="416c3007-814f-80a6-9581-f5a389913590" class="" dir="auto">4. 打開禮盒的設計</h2><ul id="416c3007-814f-806d-8a30-e76a4a1ee08e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">內盒可以設計成市場攤位的感覺。</li></ul><ul id="416c3007-814f-80fb-83da-e6dca71bcdbe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">每款點心獨立包裝，並由不同角色代表。</li></ul><ul id="416c3007-814f-806c-8e5a-e2a204d8419e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">盒蓋內側可以畫出一群居民。</li></ul><ul id="416c3007-814f-8014-95df-e7f45b4be9a4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">搭配文字：「謝謝你，成為市場裡的好厝邊！」</li></ul><h2 id="416c3007-814f-804f-8a2e-ec421f2553bf" class="" dir="auto">5. 點心種類與角色設定</h2><table id="416c3007-814f-80de-85c9-d882906791c3" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="416c3007-814f-808a-97fa-f42b2b4fa8a1" dir="ltr"><th id="JMZ~" class="simple-table-header-color simple-table-header">角色</th><th id="ri;&lt;" class="simple-table-header-color simple-table-header">商品</th><th id="Mm^F" class="simple-table-header-color simple-table-header">個性</th></tr></thead><tbody><tr id="416c3007-814f-802a-8680-c578fc34f0b6" dir="ltr"><td id="JMZ~" class="">地瓜仔</td><td id="ri;&lt;" class="">地瓜片</td><td id="Mm^F" class="">慢熟、溫暖，喜歡分享</td></tr><tr id="416c3007-814f-803a-a97c-f3ca30cc4a1f" dir="ltr"><td id="JMZ~" class="">花生仔</td><td id="ri;&lt;" class="">花生糖</td><td id="Mm^F" class="">熱情、活潑，有點黏人</td></tr><tr id="416c3007-814f-80f2-8664-f6be95ccab6d" dir="ltr"><td id="JMZ~" class="">米香仔</td><td id="ri;&lt;" class="">米香</td><td id="Mm^F" class="">蓬鬆、開朗，總是笑咪咪</td></tr><tr id="416c3007-814f-80d5-a002-e9262a88529e" dir="ltr"><td id="JMZ~" class="">柚子仔</td><td id="ri;&lt;" class="">柚子餅</td><td id="Mm^F" class="">溫柔、細心，喜歡照顧朋友</td></tr></tbody></table><p id="416c3007-814f-80d3-9c41-ec4c219cb2d1" class="" dir="auto">以上是目前的初步角色與品項配對，未來可以依實際想使用的台灣點心調整。</p><h2 id="416c3007-814f-8074-9c0a-ff01fa7efa5d" class="" dir="auto">6. 禮盒的視覺巧思</h2><p id="416c3007-814f-80ff-93b7-ffba7c433131" class="" dir="auto"><strong>讓消費者打開禮盒，就像走進一座小市場。</strong></p><ul id="416c3007-814f-8084-a97c-cad0e0e5c713" class="bulleted-list" dir="auto"><li style="list-style-type:disc">外盒：代表整座市場。</li></ul><ul id="416c3007-814f-8066-96c1-d7532ca0968b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">內盒：代表市場裡的攤位。</li></ul><ul id="416c3007-814f-80f5-94e2-d0735e9ed5d8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">獨立點心包裝：代表不同的商品。</li></ul><ul id="416c3007-814f-8019-967d-fbcf624c7f38" class="bulleted-list" dir="auto"><li style="list-style-type:disc">食物角色：代表每個攤位的小居民。</li></ul><p id="416c3007-814f-8042-94d6-fa710500ccfb" class="" dir="auto">這樣就不只是把不同包裝放在同一個盒子裡，而是讓整個禮盒有一套完整的故事。</p><h3 id="416c3007-814f-80dc-a835-c7686fbdd00e" class="" dir="auto">可以增加的細節</h3><p id="416c3007-814f-80b0-b0ee-c124a82e3f45" class="" dir="auto">加入一張「市場居民小卡」，介紹每個角色的名字、個性和一句日常語錄，增加收藏感與互動性。</p><hr id="416c3007-814f-80dc-9de8-e03d5ba8aa55" dir="auto"/><h1 id="416c3007-814f-8016-93b4-c2cc2f531068" class="" dir="auto">九、整體視覺系統規劃</h1><h2 id="416c3007-814f-8092-816f-f8fa7f5a44fd" class="" dir="auto">1. 色彩方向</h2><table id="416c3007-814f-809a-bc7c-c904908fd130" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="416c3007-814f-80f5-a1d7-d61204e378a3" dir="ltr"><th id="WIaR" class="simple-table-header-color simple-table-header">色彩</th><th id="fkQq" class="simple-table-header-color simple-table-header">建議色碼</th><th id="]U{K" class="simple-table-header-color simple-table-header">使用方向</th></tr></thead><tbody><tr id="416c3007-814f-80ff-b2d0-f7196604c8c8" dir="ltr"><td id="WIaR" class="">暖米白</td><td id="fkQq" class="">#E8DCC3</td><td id="]U{K" class="">包裝底色、留白</td></tr><tr id="416c3007-814f-8034-9df0-e42879f18da5" dir="ltr"><td id="WIaR" class="">地瓜金黃</td><td id="fkQq" class="">#D9A75E</td><td id="]U{K" class="">商品與裝飾</td></tr><tr id="416c3007-814f-8061-8da6-e12b2e516708" dir="ltr"><td id="WIaR" class="">豆綠色</td><td id="fkQq" class="">#78945C</td><td id="]U{K" class="">輔助色、蔬菜角色</td></tr><tr id="416c3007-814f-80e6-a063-d941f676aa46" dir="ltr"><td id="WIaR" class="">暖橘粉</td><td id="fkQq" class="">#CE806A</td><td id="]U{K" class="">角色與視覺點綴</td></tr><tr id="416c3007-814f-8024-9eba-cb856c925a90" dir="ltr"><td id="WIaR" class="">深咖啡</td><td id="fkQq" class="">#51443B</td><td id="]U{K" class="">文字、輪廓線</td></tr></tbody></table><p id="416c3007-814f-80d0-80e1-e6d0f3e0243d" class="" dir="auto">色彩方向以溫暖、低飽和為主，並保留各種食物本身的色彩特色。</p><h2 id="416c3007-814f-80e5-9fcb-ff76a52daaf9" class="" dir="auto">2. 插畫風格</h2><ul id="416c3007-814f-8019-b9ef-dfea6243d8f7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用簡單手繪線條。</li></ul><ul id="416c3007-814f-80ce-a99e-feb8131b4b36" class="bulleted-list" dir="auto"><li style="list-style-type:disc">角色造型以圓潤、簡單、容易辨識為主。</li></ul><ul id="416c3007-814f-8046-ba57-e0a7261254fe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">表情豐富，但不需要過度誇張。</li></ul><ul id="416c3007-814f-805f-b78a-f01e552dfe81" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過不同姿勢與互動，呈現角色個性。</li></ul><ul id="416c3007-814f-80cf-93b5-d1d05b7a926f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同角色的線條粗細、五官比例與造型語言要保持一致。</li></ul><h2 id="416c3007-814f-8097-b177-fc14b607ed2c" class="" dir="auto">3. 品牌識別</h2><ul id="416c3007-814f-8003-94bf-d5eab10bbc5c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Logo 可以參考傳統市場遮棚、招牌或攤位的形象。</li></ul><ul id="416c3007-814f-8053-b52d-c54545807f7f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字體可以選擇具有手寫感、親切感的字型。</li></ul><ul id="416c3007-814f-8001-9e99-c701ab58aa21" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌名稱在各種包裝上固定位置，建立系列辨識度。</li></ul><ul id="416c3007-814f-80e5-9693-d04e577f81e1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同商品可以使用不同角色和輔助色，但整體視覺系統要一致。</li></ul><hr id="416c3007-814f-807a-8c32-fa2867d8b20b" dir="auto"/><h1 id="416c3007-814f-809a-8059-c36752705f27" class="" dir="auto">十、作品整體架構與參賽方向</h1><h2 id="416c3007-814f-80f3-b35c-c73469c728ca" class="" dir="auto">1. 主要參賽方向</h2><p id="416c3007-814f-800a-92a4-ed87885abefd" class="" dir="auto"><strong>插畫 IP 設計類為核心，食品包裝與禮盒作為應用延伸。</strong></p><p id="416c3007-814f-80b8-a973-ef898d10a5f7" class="" dir="auto">需要注意的是，如果最後作品重心變成禮盒結構、包裝材質與商品包裝本身，也可以再評估禮品包裝設計類是否更適合。</p><h2 id="416c3007-814f-8078-9886-cb7305e62980" class="" dir="auto">2. 預計作品內容</h2><table id="416c3007-814f-8088-a340-ef63c26d7e91" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="416c3007-814f-806b-a50d-e9a9828df34e" dir="ltr"><th id="s[lm" class="simple-table-header-color simple-table-header">階段</th><th id="_&lt;dK" class="simple-table-header-color simple-table-header">作品內容</th></tr></thead><tbody><tr id="416c3007-814f-8091-87eb-e64f3a42d024" dir="ltr"><td id="s[lm" class="">01 品牌概念</td><td id="_&lt;dK" class="">品牌故事、設計理念、世界觀</td></tr><tr id="416c3007-814f-80e5-bb47-ffd0a10bb981" dir="ltr"><td id="s[lm" class="">02 角色設計</td><td id="_&lt;dK" class="">地瓜仔角色設定、造型、表情、動作</td></tr><tr id="416c3007-814f-800c-acd9-e21b43c1cbc0" dir="ltr"><td id="s[lm" class="">03 角色延伸</td><td id="_&lt;dK" class="">其他市場小夥伴與角色關係</td></tr><tr id="416c3007-814f-80bb-8c8d-f8d92ab5a6f4" dir="ltr"><td id="s[lm" class="">04 視覺系統</td><td id="_&lt;dK" class="">Logo、色彩、字體、插畫風格</td></tr><tr id="416c3007-814f-8061-afbe-efb29293b2f5" dir="ltr"><td id="s[lm" class="">05 商品應用</td><td id="_&lt;dK" class="">地瓜片獨立包裝</td></tr><tr id="416c3007-814f-8086-9043-ed7d8b5e2b7e" dir="ltr"><td id="s[lm" class="">06 禮盒應用</td><td id="_&lt;dK" class="">多種市場點心組合禮盒</td></tr><tr id="416c3007-814f-8071-ad3e-eb8866be854b" dir="ltr"><td id="s[lm" class="">07 完整展示</td><td id="_&lt;dK" class="">角色設定表、包裝正反面、實體情境 Mockup</td></tr></tbody></table><h2 id="416c3007-814f-80d8-8bca-f44f6184a986" class="" dir="auto">3. 作品需要呈現的特色</h2><ul id="416c3007-814f-8068-b928-ec807c3a394c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>文化特色：</strong> 從台灣傳統市場與日常點心出發。</li></ul><ul id="416c3007-814f-8087-bde5-e88032b6382b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>角色特色：</strong> 每種食物都有自己的個性與故事。</li></ul><ul id="416c3007-814f-80a0-8cf9-f43d66bcb19a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>視覺一致性：</strong> 不同角色仍然屬於同一個插畫世界。</li></ul><ul id="416c3007-814f-8099-980b-fe3e95e6e20d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>實際應用：</strong> 角色能延伸到獨立包裝與完整禮盒。</li></ul><ul id="416c3007-814f-80a7-97d6-c4dffa110594" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>情感價值：</strong> 透過可愛療癒的角色，讓商品多一點陪伴與溫度。</li></ul><hr id="416c3007-814f-80b2-a5bc-ccd193ba9efd" dir="auto"/><h1 id="416c3007-814f-801e-890d-f5230811f491" class="" dir="auto">十一、學習心得</h1><p id="416c3007-814f-80ba-88bd-cb877d203f4e" class="" dir="auto">這次從觀察金星設計獎的得獎作品開始，我逐漸發現，設計不只是模仿一個作品的外觀，而是要理解它為什麼這樣設計。</p><p id="416c3007-814f-8023-899a-c33528306946" class="" dir="auto">觀察得獎作品《梅子跳舞》時，我注意到它只是透過簡單的梅子造型、手繪線條和重複變化，就能讓畫面變得很有活力。</p><p id="416c3007-814f-8044-9305-f1c90ef6551a" class="" dir="auto">後來我開始思考，如果把這些設計手法轉換到其他主題，可以發展出什麼樣的作品。最後選擇了自己比較熟悉、也很有台灣生活特色的傳統市場，將食物轉化成一群可愛的小居民。</p><p id="416c3007-814f-80b0-b031-d781b181b00c" class="" dir="auto">從一開始只有「把食物畫成角色」的想法，到後來慢慢建立品牌定位、故事、角色個性，再延伸成地瓜片包裝與市場點心禮盒，讓我發現一個插畫 IP 不只是角色本身，還需要有完整的世界觀和應用方式。</p><p id="416c3007-814f-80cc-9fe5-da4cd0346960" class="" dir="auto">我也開始理解，角色和商品之間需要有合理的連結，不能只是把可愛插畫放在包裝上，而是要讓角色真正成為品牌的一部分，就像與AI討論說的: 每個角色都有自己的個性，每份點心都有自己的故事。</p><p id="416c3007-814f-802a-be3b-ca9ae041f1f7" class="" dir="auto">這次最重要的收穫是：</p><p id="416c3007-814f-8063-82db-d48e369dd1fc" class="" dir="auto"><strong>先觀察作品、理解設計原則，再將原則轉化成自己的創作，而不是直接模仿作品外觀。</strong></p><p id="416c3007-814f-804f-b101-d489bda1bfe4" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
