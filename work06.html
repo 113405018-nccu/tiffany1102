@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>從設計案例分析到自主創作：鳳梨主題雜誌封面設計</title><meta name="data-notion-page-icon" content="🍍"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%8D%8D%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="40fc3007-814f-8027-a6de-e4e0893ec0ed" class="page sans" data-notion-page-icon="🍍"><header><div class="page-header-icon undefined"><span class="icon" data-emoji="🍍"></span></div><h1 class="page-title" dir="auto">從設計案例分析到自主創作：鳳梨主題雜誌封面設計</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="40fc3007-814f-8045-9655-dcefaa3c7d57" class="" dir="auto">AI討論連結 :<a href="https://chatgpt.com/share/6aec4a5b-1964-83ee-a3a1-5734d62115e5">https://chatgpt.com/share/6aec4a5b-1964-83ee-a3a1-5734d62115e5</a></p><p id="40fc3007-814f-803d-87b8-f21047dafbc5" class="" dir="auto">AI綜整圖卡 :</p><figure id="40fc3007-814f-8050-93dc-fa7cab9ad4a7" class="image" data-notion-image="%E5%BE%9E%E5%88%86%E6%9E%90%E5%88%B0%E5%89%B5%E4%BD%9C%EF%BC%9A%E9%B3%B3%E6%A2%A8%E9%9B%9C%E8%AA%8C%E5%B0%81%E9%9D%A2%E8%A8%AD%E8%A8%88%E4%B9%8B%E6%97%85.png" dir="ltr"><a href="%E5%BE%9E%E5%88%86%E6%9E%90%E5%88%B0%E5%89%B5%E4%BD%9C%EF%BC%9A%E9%B3%B3%E6%A2%A8%E9%9B%9C%E8%AA%8C%E5%B0%81%E9%9D%A2%E8%A8%AD%E8%A8%88%E4%B9%8B%E6%97%85.png"><img style="width:703.9874877929688px" src="%E5%BE%9E%E5%88%86%E6%9E%90%E5%88%B0%E5%89%B5%E4%BD%9C%EF%BC%9A%E9%B3%B3%E6%A2%A8%E9%9B%9C%E8%AA%8C%E5%B0%81%E9%9D%A2%E8%A8%AD%E8%A8%88%E4%B9%8B%E6%97%85.png"/></a></figure><h2 id="40fc3007-814f-807b-a359-e86c85f64a69" class="" dir="auto">一、學習起點：從設計案例理解設計原則</h2><p id="40fc3007-814f-807b-92fb-eeb3a5a75165" class="" dir="auto">這次以 2026 年台北設計獎銀獎作品——「鳥取縣立美術館周邊商品設計」作為研究案例。</p><p id="40fc3007-814f-80cb-8467-d2ca1d375be3" class="" dir="auto">一開始，我希望了解的不只是作品使用了哪些顏色、圖形或排版，而是進一步理解設計師為什麼這樣設計，以及每個視覺元素背後代表的意義。</p><h3 id="40fc3007-814f-803f-9924-d084833c83ad" class="" dir="auto">1. 鳥取縣立美術館的設計特色</h3><p id="40fc3007-814f-80f0-a0ed-cf35dc04642c" class="" dir="auto"><strong>（1）圖形與標誌的意義</strong></p><ul id="40fc3007-814f-8023-8d9e-e63fd24aa0af" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以英文字母 T 作為主要設計元素，代表 Tottori（鳥取）。</li></ul><ul id="40fc3007-814f-8057-9731-f949c7061c0b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">多個 T 字形透過重複與組合，形成完整的標誌。</li></ul><ul id="40fc3007-814f-802d-b52a-e836754e3471" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同 T 形象徵個別居民，組合後代表群體共同形成美術館。</li></ul><ul id="40fc3007-814f-80b4-b3dd-f09480d4a3f4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖形之間保留的空間，也可以理解為開放與參與的象徵，代表美術館持續由人們共同填入內容。</li></ul><p id="40fc3007-814f-806a-aa51-ec1e552fbbba" class="" dir="auto"><strong>（2）色彩的地方意象</strong></p><p id="40fc3007-814f-80e1-9e7d-f2c1658596dc" class="" dir="auto">品牌使用六種主要色彩，從鳥取當地的自然環境與文化特色汲取靈感，例如：</p><ul id="40fc3007-814f-8023-a7af-db1fc2d736df" class="bulleted-list" dir="auto"><li style="list-style-type:disc">淺藍色：天空。</li></ul><ul id="40fc3007-814f-8054-a27c-d552f80ae917" class="bulleted-list" dir="auto"><li style="list-style-type:disc">藍色：海洋。</li></ul><ul id="40fc3007-814f-8054-8630-d0fffd973b25" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紫色：當地薤（らっきょう）花。</li></ul><ul id="40fc3007-814f-800f-993e-da42e8afab8b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黃色：鳥取砂丘與梨子的意象。</li></ul><ul id="40fc3007-814f-8065-868b-e83950f0c8ba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紅色：麒麟獅子舞的傳統服飾。</li></ul><ul id="40fc3007-814f-80eb-9ce8-f8b352dad2b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">綠色：大山的山毛櫸森林。</li></ul><p id="40fc3007-814f-80a0-a79b-c47ebdba751f" class="" dir="auto">這讓色彩不只是裝飾，而是能夠傳達地方特色與品牌故事。</p><h3 id="40fc3007-814f-8097-b540-d85797836bc3" class="" dir="auto">我認為這個案例最成功的地方</h3><p id="40fc3007-814f-8000-a520-d2c2f36eafc7" class="" dir="auto">我覺得這個作品最吸引我的地方，是它讓每個視覺元素都有自己的意義。</p><ul id="40fc3007-814f-80b4-80b9-da44bb000ea0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖形：多個 T 代表不同個體共同組成群體。</li></ul><ul id="40fc3007-814f-80b1-85c3-da0ef2a52ab5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">空間：圖形之間的留白象徵開放與參與。</li></ul><ul id="40fc3007-814f-800b-9bb3-e91055f63a64" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色彩：從地方自然與文化中提取，建立在地連結。</li></ul><p id="40fc3007-814f-8030-8007-e9566ff2c05a" class="" dir="auto">這讓我理解到，好的品牌識別不一定需要複雜的圖案，而是能透過簡單的視覺元素，傳達清楚且有意義的品牌概念。</p><hr id="40fc3007-814f-805a-8ee0-d84376428257" dir="auto"/><h2 id="40fc3007-814f-8024-a6e6-fd3a80700ecb" class="" dir="auto">二、從模仿作品外觀到提取設計原則</h2><p id="40fc3007-814f-8070-8939-ea3ba225d73c" class="" dir="auto">分析完案例後，我開始思考：如果想將喜歡的設計運用在自己的創作中，應該怎麼做？</p><p id="40fc3007-814f-80a4-b023-f770d0c9c6b2" class="" dir="auto">我將設計學習區分成兩種方式：</p><table id="40fc3007-814f-80d1-8e34-cee86fb69d1b" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40fc3007-814f-805c-aa49-ff28b126fd15" dir="ltr"><th id="QR?F" class="simple-table-header-color simple-table-header">比較</th><th id="BvIS" class="simple-table-header-color simple-table-header">模仿作品外觀</th><th id="bkZM" class="simple-table-header-color simple-table-header">提取設計原則</th></tr></thead><tbody><tr id="40fc3007-814f-80a0-afd9-eab85994ead7" dir="ltr"><td id="QR?F" class="">學習重點</td><td id="BvIS" class="">作品看起來像什麼</td><td id="bkZM" class="">作品為什麼這樣設計</td></tr><tr id="40fc3007-814f-8083-a9ad-e5e7a1a83080" dir="ltr"><td id="QR?F" class="">學習方式</td><td id="BvIS" class="">沿用構圖、色彩、圖像與排版</td><td id="bkZM" class="">分析設計方法與背後邏輯</td></tr><tr id="40fc3007-814f-8078-a601-d86cc8bbd818" dir="ltr"><td id="QR?F" class="">創作結果</td><td id="BvIS" class="">容易與原作品相似</td><td id="bkZM" class="">能應用在不同主題</td></tr><tr id="40fc3007-814f-80cb-99ca-edaf13d29249" dir="ltr"><td id="QR?F" class="">學習價值</td><td id="BvIS" class="">熟悉視覺形式</td><td id="bkZM" class="">培養設計思考與轉化能力</td></tr></tbody></table><h3 id="40fc3007-814f-8065-9fdd-cb86e0eaaa16" class="" dir="auto">以鳥取美術館為例</h3><p id="40fc3007-814f-8016-8036-ff2e1b204559" class="" dir="auto">原作品的設計方法：</p><ul id="40fc3007-814f-8035-ae3b-dacf25bcce27" class="bulleted-list" dir="auto"><li style="list-style-type:disc">多個 T 字形重複排列。</li></ul><ul id="40fc3007-814f-8072-ac40-d0c51754f10f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過圖形組合形成完整標誌。</li></ul><ul id="40fc3007-814f-804f-a556-d3c1f38bd702" class="bulleted-list" dir="auto"><li style="list-style-type:disc">利用留白傳達開放與參與。</li></ul><p id="40fc3007-814f-8098-b919-f3b935e2fe79" class="" dir="auto">我提取的設計原則：</p><ul id="40fc3007-814f-8079-899d-dd41e2462fa3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">重複。</li></ul><ul id="40fc3007-814f-8040-a7b2-d706bbc568b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">組合。</li></ul><ul id="40fc3007-814f-80b7-b523-e0738d2ae31f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">留白。</li></ul><ul id="40fc3007-814f-80e9-9424-c1c2fb964899" class="bulleted-list" dir="auto"><li style="list-style-type:disc">利用視覺元素傳達象徵意義。</li></ul><p id="40fc3007-814f-8058-9d9c-cfb797a4549d" class="" dir="auto">重點不是繼續使用 T 字母，而是理解「如何透過單一元素的重複與組合，形成具有意義的整體」。</p><h2 id="40fc3007-814f-8090-96f4-ff3cf57d8952" class="" dir="auto">三、從觀察到自主創作：五個步驟</h2><p id="40fc3007-814f-8092-86b6-d723c6f5462a" class="" dir="auto">我整理出一套可以運用在未來設計練習中的流程。</p><ol type="1" id="40fc3007-814f-8093-a765-dc819a7d9e9b" class="numbered-list" start="1" dir="auto"><li><strong>觀察作品：看見設計元素</strong><p id="40fc3007-814f-808d-9aa4-f749b224970b" class="" dir="auto">找出作品中吸引自己的視覺元素，例如形狀、色彩、圖像、構圖、排版與字體。</p></li></ol><ol type="1" id="40fc3007-814f-800d-a9eb-c560c6ba2b3c" class="numbered-list" start="2" dir="auto"><li><strong>分析原因：理解設計意圖</strong><p id="40fc3007-814f-808f-95be-cc8421d7f5c5" class="" dir="auto">思考設計師為什麼這樣安排？這些元素與作品主題有什麼關係？希望傳達什麼概念或感受？</p></li></ol><ol type="1" id="40fc3007-814f-80bf-a822-efaf2aabeb07" class="numbered-list" start="3" dir="auto"><li><strong>提取原則：找出設計方法</strong><p id="40fc3007-814f-8055-a2da-c6f084b8b92d" class="" dir="auto">將具體的視覺形式轉換成抽象的設計方法，例如重複、組合、對比、留白、色彩象徵等。</p></li></ol><ol type="1" id="40fc3007-814f-80b2-a74e-f1a08f51c8ba" class="numbered-list" start="4" dir="auto"><li><strong>轉換主題：應用到不同情境</strong><p id="40fc3007-814f-8099-83fa-dcaa983802f3" class="" dir="auto">不直接複製原作品，而是思考這些設計原則能否應用在不同的品牌、商品或設計主題。</p></li></ol><ol type="1" id="40fc3007-814f-80af-8595-dc9c2364d5bb" class="numbered-list" start="5" dir="auto"><li><strong>發展自己的風格：形成新的視覺表現</strong><p id="40fc3007-814f-8084-9890-f013a6f7289d" class="" dir="auto">根據自己的主題、品牌定位與目標受眾，重新調整圖像、比例、色彩及排版，發展出具有自身特色的作品。</p></li></ol><p id="40fc3007-814f-8098-a0e7-df7e7c7635d9" class="" dir="auto"><strong>核心觀念：學習的是設計方法，而不是直接複製作品的外觀。</strong></p><hr id="40fc3007-814f-8021-bf09-cde17e54d733" dir="auto"/><h2 id="40fc3007-814f-809d-9bae-fcd8e0ec13b9" class="" dir="auto">四、自己的創作發想：地方產業主題雜誌封面</h2><p id="40fc3007-814f-80a7-92a7-dae29fed1f69" class="" dir="auto">在理解設計原則後，我開始嘗試將這些方法應用在自己的創作。</p><h3 id="40fc3007-814f-80df-9954-ea14a831ded5" class="" dir="auto">1. 初步設計轉化練習</h3><table id="40fc3007-814f-809f-9d0e-dbe25d6945b5" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40fc3007-814f-80d6-8aef-cd4c4adb3a2e" dir="ltr"><th id="FNOA" class="simple-table-header-color simple-table-header">項目</th><th id="mG&lt;[" class="simple-table-header-color simple-table-header">我的想法</th></tr></thead><tbody><tr id="40fc3007-814f-801c-afcf-f54c42ec9120" dir="ltr"><td id="FNOA" class="">視覺元素</td><td id="mG&lt;[" class="">圖形與形狀</td></tr><tr id="40fc3007-814f-80b7-a445-cb7eecd237f7" dir="ltr"><td id="FNOA" class="">設計原因</td><td id="mG&lt;[" class="">透過重複圖形表示群體</td></tr><tr id="40fc3007-814f-80ef-90d0-caf826e10ba7" dir="ltr"><td id="FNOA" class="">提取原則</td><td id="mG&lt;[" class="">重複、組合</td></tr><tr id="40fc3007-814f-80f8-a888-c8d9c4bdbf0e" dir="ltr"><td id="FNOA" class="">新主題</td><td id="mG&lt;[" class="">地方文化</td></tr><tr id="40fc3007-814f-8057-b05c-e31063efb3fa" dir="ltr"><td id="FNOA" class="">創作形式</td><td id="mG&lt;[" class="">雜誌封面</td></tr></tbody></table><p id="40fc3007-814f-803d-b158-deb104b8830d" class="" dir="auto">後來進一步將地方文化聚焦在「地方產業」，最後選擇鳳梨產業作為主題。</p><h3 id="40fc3007-814f-80d7-b1c6-de00979e38ff" class="" dir="auto">. 為什麼選擇鳳梨產業？</h3><p id="40fc3007-814f-8033-8f0c-e4ec5e40b63f" class="" dir="auto">鳳梨本身具有明顯的外型與紋理，很適合轉化成視覺設計元素。</p><p id="40fc3007-814f-8018-bfbf-ca4625fd0629" class="" dir="auto">例如：</p><ul id="40fc3007-814f-80a0-86aa-ff59bccc647b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">鳳梨果實的外型。</li></ul><ul id="40fc3007-814f-80fd-adeb-db0c897b4b18" class="bulleted-list" dir="auto"><li style="list-style-type:disc">鳳梨葉片的自然曲線。</li></ul><ul id="40fc3007-814f-8020-9cac-e32c5a49e764" class="bulleted-list" dir="auto"><li style="list-style-type:disc">鳳梨外皮的菱格紋。</li></ul><ul id="40fc3007-814f-80fa-b6c5-d78ad703094b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">鳳梨黃與葉片綠的色彩搭配。</li></ul><p id="40fc3007-814f-805e-aee1-e06ff53f7704" class="" dir="auto">其中，我特別喜歡將鳳梨外皮拆解成幾何菱格，再透過重複與組合形成新的圖案。</p><p id="40fc3007-814f-80ff-b650-e856452b17d3" class="" dir="auto">這也呼應最初從鳥取美術館案例中提取的設計原則。</p><hr id="40fc3007-814f-8023-b247-e99d428e42eb" dir="auto"/><h2 id="40fc3007-814f-805a-99f3-e95af9af9123" class="" dir="auto">五、運用風格變因矩陣設定設計方向</h2><p id="40fc3007-814f-80f8-bc1f-e68a4416003b" class="" dir="auto">這次創作中，我發現風格變因矩陣可以幫助自己把抽象的設計想像，拆解成具體的視覺條件。</p><h3 id="40fc3007-814f-8046-9917-dbcb6ae05de9" class="" dir="auto">1. 初步風格變因矩陣</h3><table id="40fc3007-814f-8088-b522-ff1ea7683b9e" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40fc3007-814f-806a-832b-c9a832f9dfd3" dir="ltr"><th id=":qBg" class="simple-table-header-color simple-table-header">風格變因</th><th id="bewS" class="simple-table-header-color simple-table-header">初步設定</th><th id="CnY;" class="simple-table-header-color simple-table-header">設計目的</th></tr></thead><tbody><tr id="40fc3007-814f-80a4-88bc-d41eb0200677" dir="ltr"><td id=":qBg" class="">設計概念與主題</td><td id="bewS" class="">鳳梨產業、地方特色</td><td id="CnY;" class="">傳達地方產業故事</td></tr><tr id="40fc3007-814f-8074-955e-d67d0fd755b6" dir="ltr"><td id=":qBg" class="">圖像表現方式</td><td id="bewS" class="">簡化鳳梨造形、菱格紋重複組合</td><td id="CnY;" class="">建立主要視覺特色</td></tr><tr id="40fc3007-814f-8097-b40f-e08edc50cc8b" dir="ltr"><td id=":qBg" class="">色彩系統</td><td id="bewS" class="">馬卡龍黃、淡綠、奶油白</td><td id="CnY;" class="">營造清新、可愛、溫暖的感受</td></tr><tr id="40fc3007-814f-8015-8e66-d8255e07011c" dir="ltr"><td id=":qBg" class="">造形語言</td><td id="bewS" class="">幾何菱格結合自然曲線</td><td id="CnY;" class="">結合規律與自然感</td></tr><tr id="40fc3007-814f-800d-b5ac-f9e469e83e95" dir="ltr"><td id=":qBg" class="">構圖與視角</td><td id="bewS" class="">局部特寫、放大圖像</td><td id="CnY;" class="">建立視覺焦點</td></tr><tr id="40fc3007-814f-807f-ba9b-c9c20b43df61" dir="ltr"><td id=":qBg" class="">字體與文字階層</td><td id="bewS" class="">手寫感標題搭配簡潔文字</td><td id="CnY;" class="">增加親切感與閱讀性</td></tr><tr id="40fc3007-814f-80be-aed6-d42d9c9b9bc7" dir="ltr"><td id=":qBg" class="">排版與網格</td><td id="bewS" class="">大圖主導、保留留白</td><td id="CnY;" class="">讓畫面有輕重與閱讀順序</td></tr><tr id="40fc3007-814f-80da-bb28-ebf7a5e5a769" dir="ltr"><td id=":qBg" class="">系列識別與視覺一致性</td><td id="bewS" class="">鳳梨菱格紋作為延伸圖案</td><td id="CnY;" class="">建立整體視覺連結</td></tr></tbody></table><h3 id="40fc3007-814f-8052-af8a-f72b71f2e416" class="" dir="auto">. 圖像表現的進一步調整</h3><p id="40fc3007-814f-80d5-8986-e7588c13f633" class="" dir="auto">我不希望鳳梨過度寫實，而是希望保留它容易辨識的外型，再將外皮紋理轉化成幾何圖案。</p><p id="40fc3007-814f-80e0-a266-f47daa1aa5db" class="" dir="auto">最後選擇：</p><ul id="40fc3007-814f-8012-a20c-cfd995d36b8c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡化鳳梨造形。</li></ul><ul id="40fc3007-814f-80c6-9fd3-c606ed91b8d0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將外皮拆解成菱格紋。</li></ul><ul id="40fc3007-814f-8044-b3bd-faff9d1a4cfd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">菱格採用自由錯落的排列方式。</li></ul><ul id="40fc3007-814f-8035-b3fe-c50378cb6eb0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過大小、角度與間距的變化，讓畫面更活潑。</li></ul><ul id="40fc3007-814f-8068-8da5-f1e221260890" class="bulleted-list" dir="auto"><li style="list-style-type:disc">適度保留手繪感，避免幾何圖案太過生硬。</li></ul><p id="40fc3007-814f-8060-995a-f072c81345be" class="" dir="auto">相較於整齊規律的排列，自由錯落更符合我希望呈現的清新、可愛與溫暖感。</p><hr id="40fc3007-814f-80d2-a7be-f43e5c656743" dir="auto"/><h2 id="40fc3007-814f-805d-bb4d-e9653a25027b" class="" dir="auto">六、封面視覺探索：不同背景的設計嘗試</h2><p id="40fc3007-814f-8094-ad36-e7c5ce0dce2e" class="" dir="auto">這次我也嘗試透過改變部分設計變因，觀察不同組合帶來的視覺效果。</p><h3 id="40fc3007-814f-800a-a2e0-e2ab08c94f43" class="" dir="auto">方向 A：鳳梨主角＋簡單背景</h3><p id="40fc3007-814f-80c6-959d-ef2dd3f42f2b" class="" dir="auto"><strong>設計概念：讓鳳梨成為畫面焦點。</strong></p><ul id="40fc3007-814f-80c7-b62b-d90940300798" class="bulleted-list" dir="auto"><li style="list-style-type:disc">鳳梨以放大特寫呈現。</li></ul><ul id="40fc3007-814f-80de-8549-cb763e5326d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">背景相對簡單，保留適當留白。</li></ul><ul id="40fc3007-814f-809c-a686-fab2e65f828c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用淡黃與淡綠的馬卡龍色系。</li></ul><ul id="40fc3007-814f-8019-9969-e5d90ac53a13" class="bulleted-list" dir="auto"><li style="list-style-type:disc">菱格紋可以作為鳳梨本身的細節或少量延伸元素。</li></ul><ul id="40fc3007-814f-804c-87d2-ce52214994e8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文字與主圖保持清楚的視覺層次。</li></ul><p id="40fc3007-814f-8093-bcb5-d3aa9fee034e" class="" dir="auto">特色：畫面清爽，主題明確，能快速吸引觀者注意。</p><h3 id="40fc3007-814f-8095-bcfb-fb40ffc2030f" class="" dir="auto">方向 B：繁複背景＋鳳梨紋理融合</h3><p id="40fc3007-814f-80c1-8860-faf558cea9f5" class="" dir="auto">後來我也想嘗試與第一種相反的設計方式，讓背景不再只是單純的留白，而是將鳳梨元素融入整體背景。</p><p id="40fc3007-814f-80c8-a645-f8cc5510cbdc" class="" dir="auto">新的想法：</p><ul id="40fc3007-814f-8000-a267-e03ccb9ba0f7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓鳳梨菱格紋成為背景的主要視覺元素。</li></ul><ul id="40fc3007-814f-807b-830d-d3d020dcb0ed" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過重複、組合、錯落與重疊，增加背景的豐富度。</li></ul><ul id="40fc3007-814f-8072-9132-f7e6eb77fc89" class="bulleted-list" dir="auto"><li style="list-style-type:disc">鳳梨元素融入背景後，前景就不需要再放一顆大型鳳梨特寫。</li></ul><ul id="40fc3007-814f-8071-9667-c35223e04d22" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓整張封面透過圖案本身傳達鳳梨主題。</li></ul><ul id="40fc3007-814f-80c1-a3af-ecfb347259b8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">重新調整標題顏色、文字位置與排版，不沿用第一張的文字配置。</li></ul><p id="40fc3007-814f-8088-bc75-d5667e3a740a" class="" dir="auto">特色：讓圖像與背景融合，形成整體性的視覺設計，也能探索不同的文字與圖案關係。</p><h3 id="40fc3007-814f-80ee-8c1b-d97b76a55812" class="" dir="auto">兩種方向的比較</h3><table id="40fc3007-814f-80a3-8241-f4be18adbb6d" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40fc3007-814f-80ff-b8de-c15bc1aba3dd" dir="ltr"><th id="FB\~" class="simple-table-header-color simple-table-header">設計項目</th><th id="Cy\I" class="simple-table-header-color simple-table-header">方向 A</th><th id="JF@N" class="simple-table-header-color simple-table-header">方向 B</th></tr></thead><tbody><tr id="40fc3007-814f-80a9-bf06-db7d823f3ba4" dir="ltr"><td id="FB\~" class="">主視覺</td><td id="Cy\I" class="">大型鳳梨</td><td id="JF@N" class="">鳳梨紋理背景</td></tr><tr id="40fc3007-814f-8087-9c64-c10d52e69c6a" dir="ltr"><td id="FB\~" class="">背景</td><td id="Cy\I" class="">簡單、留白</td><td id="JF@N" class="">豐富、繁複</td></tr><tr id="40fc3007-814f-80f4-9afa-e9670e62876e" dir="ltr"><td id="FB\~" class="">鳳梨元素</td><td id="Cy\I" class="">集中在前景</td><td id="JF@N" class="">融入整體背景</td></tr><tr id="40fc3007-814f-80c3-a43d-ebe032321f06" dir="ltr"><td id="FB\~" class="">視覺重點</td><td id="Cy\I" class="">鳳梨本身</td><td id="JF@N" class="">圖案與整體構成</td></tr><tr id="40fc3007-814f-80b5-8906-fd2bce079639" dir="ltr"><td id="FB\~" class="">文字排版</td><td id="Cy\I" class="">配合主圖安排</td><td id="JF@N" class="">重新探索文字顏色與位置</td></tr><tr id="40fc3007-814f-807b-811a-f38b1c26d06b" dir="ltr"><td id="FB\~" class="">整體感受</td><td id="Cy\I" class="">清新、簡潔</td><td id="JF@N" class="">活潑、豐富、有整體感</td></tr></tbody></table><p id="40fc3007-814f-80f8-9484-efafd82e785b" class="" dir="auto">這次的重點不是哪一種一定比較好，而是透過改變背景、圖像與排版的變因，觀察同一個主題可以發展出多少不同的視覺可能性。</p><hr id="40fc3007-814f-80d5-995e-f587186f9217" dir="auto"/><h2 id="40fc3007-814f-8029-8425-e40a719d279d" class="" dir="auto">七、這次學到的創作方法：風格變因拆解與迭代法</h2><p id="40fc3007-814f-80aa-a7e7-e8a0ae100748" class="" dir="auto">這次我發現，風格變因矩陣不只能用來分析別人的作品，也能反過來成為自己創作時的工具。</p><p id="40fc3007-814f-804e-a031-d960e4367a19" class="" dir="auto">原本腦中的設計想像可能很模糊，但透過拆解不同的視覺條件，就能逐步將想法具體化。</p><h3 id="40fc3007-814f-805b-9e7c-cda0476389a9" class="" dir="auto">實際操作流程</h3><ol type="1" id="40fc3007-814f-80ef-a8e2-db4ec88d3d1a" class="numbered-list" start="1" dir="auto"><li><strong>建立初步想像</strong>：決定主題與希望傳達的感受。</li></ol><ol type="1" id="40fc3007-814f-803f-add4-e38514362387" class="numbered-list" start="2" dir="auto"><li><strong>拆解風格變因</strong>：將圖像、色彩、造形、材質、構圖、排版等項目分開設定。</li></ol><ol type="1" id="40fc3007-814f-80a4-a4b0-e1938dc04270" class="numbered-list" start="3" dir="auto"><li><strong>組合設計條件</strong>：將不同變因組合，形成初步視覺方向。</li></ol><ol type="1" id="40fc3007-814f-80e0-b117-e25dcde58aa8" class="numbered-list" start="4" dir="auto"><li><strong>生成參考作品</strong>：運用 AI 協助呈現想像中的畫面。</li></ol><ol type="1" id="40fc3007-814f-80d8-b283-e75afe1f4ba4" class="numbered-list" start="5" dir="auto"><li><strong>觀察生成結果</strong>：判斷哪些地方符合期待，哪些需要調整。</li></ol><ol type="1" id="40fc3007-814f-802a-b13c-d7435baac225" class="numbered-list" start="6" dir="auto"><li><strong>修改指定變因</strong>：保留喜歡的部分，只針對不滿意的項目修改。</li></ol><ol type="1" id="40fc3007-814f-8094-bf48-fdcfd06cfa60" class="numbered-list" start="7" dir="auto"><li><strong>逐步發展自己的設計</strong>：透過反覆比較與調整，接近原本的設計意圖。</li></ol><h3 id="40fc3007-814f-80c3-bdd8-e103c852249b" class="" dir="auto">這個方法的優點</h3><ul id="40fc3007-814f-8037-a104-db7b0aac248e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">降低創作起點的困難：不用一開始就想出完整作品。</li></ul><ul id="40fc3007-814f-801a-a72a-e70da6c2487b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">提高溝通效率：能更具體地描述自己想要的視覺效果。</li></ul><ul id="40fc3007-814f-80b8-be75-e9bbb5394985" class="bulleted-list" dir="auto"><li style="list-style-type:disc">增加設計探索：透過不同條件組合，嘗試原本沒想到的方向。</li></ul><ul id="40fc3007-814f-8016-a088-ff933a8410bf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">培養設計判斷力：學會觀察、比較與修正，而不是直接接受生成結果。</li></ul><hr id="40fc3007-814f-80f0-be95-cae3538902c1" dir="auto"/><h2 id="40fc3007-814f-805a-aad5-f883ffeff097" class="" dir="auto">八、學習心得</h2><p id="40fc3007-814f-8045-a9b9-cad5f833bdeb" class="" dir="auto">這次從鳥取縣立美術館的品牌識別案例出發，讓我開始思考如何將別人的設計方法轉化成自己的創作。</p><p id="40fc3007-814f-8035-af28-f4349bd86ee9" class="" dir="auto">以前研究設計案例時，我可能比較容易注意到作品的外觀，例如使用什麼顏色、圖形或排版。但這次我開始理解，真正值得學習的是設計背後的邏輯。像是鳥取美術館透過多個 T 字形的重複與組合，傳達個體共同形成群體的概念。這讓我進一步思考，是否也能將相同的設計原則應用在不同主題上。</p><p id="40fc3007-814f-80ee-a0a9-ff3491bfecbd" class="" dir="auto">因此，我選擇地方鳳梨產業作為雜誌封面的創作主題，將鳳梨外皮拆解成菱格紋，透過重複、組合與自由錯落的方式，發展新的視覺圖案。</p><p id="40fc3007-814f-8082-91f3-f6d0cbbf5cae" class="" dir="auto">這次也讓我更了解風格變因矩陣的實際用途。透過將抽象的想法拆解成圖像、色彩、造形、材質、構圖與排版等項目，再逐一設定條件，就能比較有方向地進行創作。</p><p id="40fc3007-814f-8049-ab9f-f2bf62fb3005" class="" dir="auto">在與 AI 討論的過程中，我也不是單純接受生成的結果，而是會觀察哪些地方符合自己的想像，再針對特定項目進行調整。例如，我開始嘗試改變背景的繁複程度，思考當鳳梨元素已經融入背景時，前景是否還需要再次出現大型鳳梨，以及文字顏色與排版能否產生不同的變化。</p><p id="40fc3007-814f-8021-b87c-ef31edab3fa5" class="" dir="auto">我發現，AI 生成的作品並不是最終答案，而是幫助自己觀察、比較與修正的參考工具。</p><p id="40fc3007-814f-80ac-a478-e71dffbd3b25" class="" dir="auto"><strong>這次最大的收穫，是學會從分析作品背後的設計原則開始，再透過風格變因拆解、組合與反覆調整，逐漸將抽象的設計想像轉化成自己的視覺作品。</strong></p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
