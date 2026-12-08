@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>麵包桌曆設計</title><meta name="data-notion-page-icon" content="🥨"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%A5%A8%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="430c3007-814f-8084-aafb-cd088a80283c" class="page sans" data-notion-page-icon="🥨"><header><div class="page-header-icon undefined"><span class="icon" data-emoji="🥨"></span></div><h1 class="page-title" dir="auto">麵包桌曆設計</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="430c3007-814f-802a-b31e-c18355676d23" class="" dir="auto">與ai討論連結:</p><p id="430c3007-814f-8023-baea-da9d60f95ed0" class="" dir="auto"><a href="https://chatgpt.com/share/6b0a9f00-4bf0-83ee-a153-e26e710920ec?ogimg=plain">https://chatgpt.com/share/6b0a9f00-4bf0-83ee-a153-e26e710920ec?ogimg=plain</a></p><p id="430c3007-814f-802a-997c-ca1009773b26" class="" dir="auto"><a href="https://chatgpt.com/share/6b0b23c1-fdf4-83ec-8817-7e851d52d957?ogimg=plain">https://chatgpt.com/share/6b0b23c1-fdf4-83ec-8817-7e851d52d957?ogimg=plain</a></p><p id="430c3007-814f-8034-9017-e411eb499af6" class="" dir="auto"><a href="https://chatgpt.com/share/6b177cf1-cb34-83ec-908a-e9c3b267e343?ogimg=plain">https://chatgpt.com/share/6b177cf1-cb34-83ec-908a-e9c3b267e343?ogimg=plain</a></p><p id="430c3007-814f-8055-8ba6-c0dc23998976" class="" dir="auto"><a href="https://chatgpt.com/share/6b177d11-5e8c-83ee-90f2-75c1c7757e73?ogimg=plain">https://chatgpt.com/share/6b177d11-5e8c-83ee-90f2-75c1c7757e73?ogimg=plain</a></p><p id="430c3007-814f-8084-bba3-db7e0092690b" class="" dir="auto"><a href="https://chatgpt.com/share/6b177c7d-7f04-83ec-a438-f58a51039561">https://chatgpt.com/share/6b177c7d-7f04-83ec-a438-f58a51039561</a>=</p><p id="430c3007-814f-80af-a09b-d203964b8380" class="" dir="auto">canva連結:<a href="https://canva.link/ih00wxbnc83t1le">https://canva.link/ih00wxbnc83t1le</a></p><p id="430c3007-814f-80cc-a79e-f4e771377fb9" class="" dir="auto"><strong>一、設計發想與主題定位</strong></p><p id="430c3007-814f-80f7-9d5b-c6591d31084b" class="" dir="auto">這次的設計以「麵包」作為核心主題，嘗試將日常生活中常見的麵包，結合月曆的形式，製作一本具有插畫特色與知識介紹的主題桌曆。</p><p id="430c3007-814f-8040-a908-e2429f9266b7" class="" dir="auto">我希望它不只是單純呈現日期的工具，也能透過每個月份介紹不同國家、不同種類的特色麵包，讓使用者在查看日期的同時，也能認識不同的麵包文化。</p><p id="430c3007-814f-8022-8812-d791aa0b2f3c" class="" dir="auto">因此，整體設計規劃包含兩個主要部分：</p><ul id="430c3007-814f-80a7-9212-e1b9e0106a0b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>日期頁：</strong> 呈現月份、星期、日期與節日，讓桌曆保有基本的實用功能。</li></ul><ul id="430c3007-814f-80ca-bdd0-e93202bf68c2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>麵包介紹頁：</strong> 每個月份搭配一種特色麵包，介紹它的來源、特色與相關飲食文化。</li></ul><p id="430c3007-814f-80be-ad4e-ea5b43490456" class="" dir="auto">希望整體呈現出溫暖、復古、簡約的烘焙氛圍，讓麵包不只是被介紹的主角，也成為整本桌曆的視覺識別。</p><p id="430c3007-814f-80dd-b54a-f8be3ed3c600" class="" dir="auto"><strong>二、整體視覺風格建立</strong></p><p id="430c3007-814f-802a-adee-dfb3c9a25a83" class="" dir="auto"><strong>1. 色彩規劃</strong></p><p id="430c3007-814f-80b9-8c04-f7191f545a90" class="" dir="auto">整體以暖色系作為主要視覺方向：</p><ul id="430c3007-814f-809d-8e83-cd5c65c12d94" class="bulleted-list" dir="auto"><li style="list-style-type:disc">奶油白、米白色：作為背景，營造乾淨、溫柔的感覺。</li></ul><ul id="430c3007-814f-80de-9da4-c80ee36b7bb8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">焦糖橘、烘焙棕：呼應麵包烘烤後的色澤。</li></ul><ul id="430c3007-814f-8063-b9d5-f0c3d4564fd2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">淺咖啡色：用於文字與輔助資訊，增加復古感。</li></ul><p id="430c3007-814f-8066-8179-f8c873b59fa3" class="" dir="auto">我發現色彩不一定需要很多種，透過相近色系的搭配，也能建立一致的視覺氛圍。</p><p id="430c3007-814f-806f-a631-f2c53f5d37a5" class="" dir="auto"><strong>2. 字體與文字層級</strong></p><p id="430c3007-814f-8087-aacd-e5bc75acecf9" class="" dir="auto">在桌曆設計中，文字不只是資訊傳達的工具，也會影響整體風格。</p><p id="430c3007-814f-8017-b932-d1e0c6906b7d" class="" dir="auto">目前版面採用偏復古的襯線字體呈現月份英文標題，例如 FEBRUARY，搭配深棕色文字，讓整體帶有歐式烘焙雜誌的感覺。</p><p id="430c3007-814f-8027-aa5c-fcede113f589" class="" dir="auto">麵包介紹頁則透過不同的文字大小與排列方式，區分資訊層級：</p><ul id="430c3007-814f-80b0-a93f-c06858d3d207" class="bulleted-list" dir="auto"><li style="list-style-type:disc">月份編號與麵包名稱：作為主要標題。</li></ul><ul id="430c3007-814f-8062-be54-c1b4bbb67ae4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">麵包介紹：呈現來源與特色。</li></ul><ul id="430c3007-814f-8033-9ad3-cc1990f14d2c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ORIGIN、FEATURE：作為英文資訊標籤，讓版面更有雜誌編排的感覺。</li></ul><p id="430c3007-814f-8073-8aef-cfe2965882dc" class="" dir="auto">這讓我注意到，字體選擇不只是好不好看，也需要考慮閱讀性、資訊層級，以及是否符合整體設計主題。</p><p id="430c3007-814f-80a3-9c48-f0f1a9fd2995" class="" dir="auto"><strong>3. 版面配置</strong></p><p id="430c3007-814f-8004-a7bc-f5a323944608" class="" dir="auto">目前採用比較簡約、留白較多的版面方式。</p><p id="430c3007-814f-80fd-8100-c80e58b15742" class="" dir="auto">日期頁：</p><ul id="430c3007-814f-803b-814c-c61ed0650eae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">月份標題放置於左上方。</li></ul><ul id="430c3007-814f-80a2-a151-f3e4c55cef66" class="bulleted-list" dir="auto"><li style="list-style-type:disc">星期與日期採用整齊的表格排列。</li></ul><ul id="430c3007-814f-8039-999e-cbdd9d4d8376" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以細線分隔每週，避免版面過於複雜。</li></ul><p id="430c3007-814f-80d1-9218-c62dbb9a580f" class="" dir="auto">麵包介紹頁：</p><ul id="430c3007-814f-80c4-be7e-da5d988e8c59" class="bulleted-list" dir="auto"><li style="list-style-type:disc">左側放置麵包插畫。</li></ul><ul id="430c3007-814f-8019-bae7-c8258bd4789c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">右側安排麵包名稱、介紹文字與特色資訊。</li></ul><ul id="430c3007-814f-8096-8dd0-de97dab2fcd0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">利用左右配置形成視覺平衡。</li></ul><p id="430c3007-814f-80cf-ac17-e942a390ef68" class="" dir="auto">在討論過程中，我也開始注意到「留白」的重要性。留白並不是沒有設計，而是讓主要資訊更容易被看見，也能讓版面保有呼吸感。</p><p id="430c3007-814f-806c-b38d-da758c12dfe0" class="" dir="auto"><strong>三、麵包插畫與圖像設計</strong></p><p id="430c3007-814f-8047-b6df-f13ce1ca63ba" class="" dir="auto"><strong>1. 建立統一的插畫風格</strong></p><p id="430c3007-814f-807b-83aa-eebcb9c4ed18" class="" dir="auto">麵包插畫是這本桌曆很重要的視覺元素。</p><p id="430c3007-814f-809c-8a1b-faff314b5448" class="" dir="auto">一開始，我希望插畫能呈現接近手繪的感覺，而不是過度寫實或具有明顯電腦繪圖感的圖片。</p><p id="430c3007-814f-80c6-b905-e026d7cca8c4" class="" dir="auto">經過與 AI 討論和反覆調整，逐漸確立以下風格：</p><ul id="430c3007-814f-8000-862d-e5a5857e522b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色鉛筆與水彩結合的手繪質感。</li></ul><ul id="430c3007-814f-8086-945d-c59d3b4419c7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">柔和的焦糖色、奶油色與淺棕色。</li></ul><ul id="430c3007-814f-80ba-b8ef-dbed8ad50838" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留自然、不規則的筆觸。</li></ul><ul id="430c3007-814f-80d9-9d34-f4cca56ff901" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免過於強烈的黑色輪廓。</li></ul><ul id="430c3007-814f-80e3-9576-fbf8d1ad8151" class="bulleted-list" dir="auto"><li style="list-style-type:disc">利用淡淡的陰影增加立體感。</li></ul><p id="430c3007-814f-8037-b083-f881a41442c3" class="" dir="auto">我也發現，同樣是水彩插畫，不同的筆觸、顏色濃淡與細節程度，都會帶來不同的視覺感受。</p><p id="430c3007-814f-80a5-8aeb-ffa21eb207c2" class="" dir="auto"><strong>2. 十二種麵包插畫</strong></p><p id="430c3007-814f-8037-9912-ce0178c87d45" class="" dir="auto">為了讓不同月份都能有自己的代表圖像，我將十二種麵包整理成一組插畫。</p><p id="430c3007-814f-8036-86a6-ccd781bcaf72" class="" dir="auto">包含：</p><ul id="430c3007-814f-80b1-87ca-c09967242412" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可頌</li></ul><ul id="430c3007-814f-80c5-a877-d0d48fd8ddac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">土耳其芝麻圈</li></ul><ul id="430c3007-814f-8020-9976-c0065fa1bf31" class="bulleted-list" dir="auto"><li style="list-style-type:disc">德國扭結麵包</li></ul><ul id="430c3007-814f-8063-ba92-ea1555fbc03c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紅豆麵包</li></ul><ul id="430c3007-814f-8024-afa0-f7f985dd4b63" class="bulleted-list" dir="auto"><li style="list-style-type:disc">佛卡夏</li></ul><ul id="430c3007-814f-801f-8e14-d8c168e8184a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">菠蘿麵包</li></ul><ul id="430c3007-814f-8038-afc8-d802f4a3d241" class="bulleted-list" dir="auto"><li style="list-style-type:disc">喬治亞船麵包</li></ul><ul id="430c3007-814f-8028-b0ee-e8d3d3693cae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">三明治</li></ul><ul id="430c3007-814f-8021-a74b-f17b0df23201" class="bulleted-list" dir="auto"><li style="list-style-type:disc">法國長棍麵包</li></ul><ul id="430c3007-814f-8076-b523-f7fe0d2a23df" class="bulleted-list" dir="auto"><li style="list-style-type:disc">亡靈麵包</li></ul><ul id="430c3007-814f-802d-90cf-c1ce59314b90" class="bulleted-list" dir="auto"><li style="list-style-type:disc">潘那朵尼</li></ul><p id="430c3007-814f-801b-bae8-e0e9295c0b62" class="" dir="auto">設計時希望十二種麵包能維持一致的色彩與筆觸，但同時保留各自的外型特色。</p><p id="430c3007-814f-8062-a292-fba48c8b5af6" class="" dir="auto">因此，除了整體風格統一，也需要注意每種麵包的辨識度，不能因為追求一致性，讓不同麵包看起來都像同一種造型。</p><p id="430c3007-814f-80f5-af56-fcc98c67c99e" class="" dir="auto"><strong>3. 插畫風格的反覆調整</strong></p><p id="430c3007-814f-807d-9bee-d82d5a19985b" class="" dir="auto">這次與 AI 討論插畫時，我特別經歷了幾次風格調整：</p><p id="430c3007-814f-805c-adab-c1c8a00057f4" class="" dir="auto"><strong>第一階段：細緻水彩風格</strong></p><p id="430c3007-814f-80aa-b45c-db0ae661bc8b" class="" dir="auto">最初的版本有比較豐富的麵包紋理、光影與立體感，雖然精緻，但放進簡約的桌曆版面時，可能會顯得太過突出。</p><p id="430c3007-814f-80e9-9e53-c1818029b798" class="" dir="auto"><strong>第二階段：簡化筆觸</strong></p><p id="430c3007-814f-809a-9572-c0f2de42ca2a" class="" dir="auto">後來提供了更簡單的可頌手繪參考圖，希望減少過度細緻的光影，讓插畫更接近手工繪製的感覺。</p><p id="430c3007-814f-80ea-a295-d795351b91cb" class="" dir="auto"><strong>第三階段：避免過度複製參考圖</strong></p><p id="430c3007-814f-80d0-9e4b-d570ac7395be" class="" dir="auto">我發現十二種麵包如果都使用太接近參考可頌的筆觸與造型，就會有重複感。</p><p id="430c3007-814f-8062-8237-c01b3c5b6baa" class="" dir="auto">因此進一步要求 AI 保留原本麵包的種類，但重新調整各個麵包的輪廓、比例與細節。</p><p id="430c3007-814f-80f8-90c0-c6d1b82a1576" class="" dir="auto">這次讓我理解到，參考圖片的目的不是完全複製，而是從中找出自己想要的視覺特徵，再運用到不同主題上。</p><p id="430c3007-814f-80cd-8c07-e94aabf9bea3" class="" dir="auto"><strong>四、節日插畫設計：世界麵包日</strong></p><p id="430c3007-814f-8014-a034-e8232441c5d0" class="" dir="auto">除了十二種代表麵包，也另外設計了世界麵包日的主題插畫。</p><p id="430c3007-814f-8001-88d2-de38b73f5155" class="" dir="auto"><strong>設計概念</strong></p><p id="430c3007-814f-8074-88ea-cd8150ba4c9b" class="" dir="auto">以一隻變身成麵包師傅的貓咪作為主角，戴著廚師帽、穿著圍裙，手上拿著剛出爐的吐司，周圍搭配其他麵包與烘焙元素。</p><p id="430c3007-814f-80a5-a722-fe07c552f42a" class="" dir="auto">希望透過可愛的角色增加節日的趣味性，也讓整本桌曆不只有單純的麵包商品插畫。</p><p id="430c3007-814f-8051-b38d-daa6525c534d" class="" dir="auto"><strong>五、AI 共學過程中的學習與收穫</strong></p><p id="430c3007-814f-8024-a04a-d34e5a7ee3f3" class="" dir="auto">這次最大的收穫，是我開始理解 AI 不只是協助生成圖片的工具，也可以成為設計過程中的討論夥伴。</p><p id="430c3007-814f-80f0-8f48-f691b9c1f713" class="" dir="auto"><strong>1. 從模糊的想法轉化成具體需求</strong></p><p id="430c3007-814f-80a0-a20b-e709675d2fb8" class="" dir="auto">一開始可能只知道自己想要「可愛的手繪風格」，但不一定能清楚說明具體要怎麼呈現。</p><p id="430c3007-814f-80e9-8283-fabb800cc551" class="" dir="auto">透過與 AI 討論，我逐漸學會將想法拆解成不同的設計變因：</p><ul id="430c3007-814f-8043-9d13-da9e8e5c98b6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色彩：暖色系、低飽和度、奶油色。</li></ul><ul id="430c3007-814f-807e-aee9-d0114db8e50f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">筆觸：水彩暈染、色鉛筆紋理。</li></ul><ul id="430c3007-814f-8074-98c9-cbcf88684e9c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">造型：簡化輪廓、保留辨識特徵。</li></ul><ul id="430c3007-814f-8092-a270-f03f9a3fb959" class="bulleted-list" dir="auto"><li style="list-style-type:disc">構圖：單獨呈現、適度留白。</li></ul><ul id="430c3007-814f-80da-9c18-dac4f6b694d4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">氛圍：溫暖、復古、柔和。</li></ul><p id="430c3007-814f-80f5-a462-e12fe03d999d" class="" dir="auto">這讓我發現，當自己能夠更具體地描述需求，就更容易和 AI 溝通，也能得到更接近預期的結果。</p><p id="430c3007-814f-804c-b487-df1831d43042" class="" dir="auto"><strong>2. 學會比較不同版本，而不是直接接受生成結果</strong></p><p id="430c3007-814f-8075-86fb-ee07c83e5a64" class="" dir="auto">在圖片生成的過程中，AI 不一定第一次就能符合我的想法。</p><p id="430c3007-814f-802d-8a9c-eed1872213d0" class="" dir="auto">例如十二種麵包插畫，雖然已經有統一的水彩風格，但我仍然發現部分造型過於接近參考圖片。</p><p id="430c3007-814f-807c-8eec-cce7156cf64b" class="" dir="auto">因此，我開始思考：</p><ul id="430c3007-814f-8010-918f-d84372ac0498" class="bulleted-list" dir="auto"><li style="list-style-type:disc">哪些部分符合原本的設計方向？</li></ul><ul id="430c3007-814f-80ae-b38c-ec22d480fe19" class="bulleted-list" dir="auto"><li style="list-style-type:disc">哪些細節看起來太過相似？</li></ul><ul id="430c3007-814f-8004-9f89-da6856380909" class="bulleted-list" dir="auto"><li style="list-style-type:disc">哪些地方需要保留？</li></ul><ul id="430c3007-814f-80d3-ba2f-da3f1c0b9e27" class="bulleted-list" dir="auto"><li style="list-style-type:disc">哪些地方可以重新調整？</li></ul><p id="430c3007-814f-8040-9031-e3f9829544cc" class="" dir="auto">我認為這是很重要的學習，因為 AI 可以提供很多視覺可能性，但最後仍然需要自己判斷是否符合整體設計。</p><p id="430c3007-814f-8045-b2fa-e47aa1680e5c" class="" dir="auto"><strong>3. 從單一圖片思考到整體視覺一致性</strong></p><p id="430c3007-814f-8051-8d2f-d37993d7c912" class="" dir="auto">以前可能比較容易把注意力放在單張圖片好不好看，但這次製作桌曆時，我開始注意到系列設計的重要性。</p><p id="430c3007-814f-80e3-a767-c653b2e58fa7" class="" dir="auto">例如十二種麵包雖然外型不同，但仍需要透過相近的色彩、筆觸與陰影，讓它們看起來屬於同一個系列。</p><p id="430c3007-814f-80b7-931b-eba5f09fc187" class="" dir="auto">同樣地，日期頁、麵包介紹頁與節日插畫，也需要維持相同的視覺語言。</p><p id="430c3007-814f-8056-91d7-fef5f9728180" class="" dir="auto">這讓我理解到，設計不只是完成單一作品，而是需要考慮不同元素放在一起時，能不能形成一致的整體感。</p><p id="430c3007-814f-80ed-904f-fa43c8caf002" class="" dir="auto"><strong>4. AI 是輔助，設計判斷仍然需要自己完成</strong></p><p id="430c3007-814f-8095-9c3c-f6f1512b3b89" class="" dir="auto">這次我也發現，AI 生成的圖片不一定完全符合自己的需求。</p><p id="430c3007-814f-8027-b804-f82b7b6f6891" class="" dir="auto">有時候它會增加不必要的裝飾、改變原本的造型，或是讓不同插畫看起來太過相似。</p><p id="430c3007-814f-8023-acf9-d671ad1f5e57" class="" dir="auto">因此，我需要透過不斷觀察、比較與提出修改意見，讓結果逐漸接近自己的設計想法。</p><p id="430c3007-814f-804b-9015-eeaf6836efcb" class="" dir="auto">我認為真正重要的不是讓 AI 幫我完成所有設計，而是透過 AI 協助探索不同可能性，同時培養自己觀察、分析與判斷的能力。</p><p id="430c3007-814f-802a-90f9-ca533adc15ab" class="" dir="auto"><strong>六、心得</strong></p><p id="430c3007-814f-80be-a39c-e053e01901b5" class="" dir="auto">這次製作麵包桌曆時，一開始有些迷茫。原本以為月曆只需要安排好日期，再搭配一些喜歡的圖片就能完成，沒想到還要先思考整本月曆的主題、風格，以及每個月份之間的關聯。</p><p id="430c3007-814f-80e5-9d4b-ccd80910e8b6" class="" dir="auto">經過一番討論與發想後，最後決定以「麵包」作為主題，希望將每個月份與不同種類的麵包結合，讓桌曆變成一本值得收藏的小圖鑑。在規劃的過程中，我也思考了每個月份適合呈現什麼麵包、背面可以介紹哪些相關知識，以及如何讓整體視覺彼此呼應。從最初沒有明確方向，到慢慢建立起整本月曆的架構，讓我對作品有了更清楚的想像。</p><p id="430c3007-814f-8065-b446-e76558394c56" class="" dir="auto">實際製作時，也遇到了不少需要反覆調整的地方，例如 AI 生成的圖片有時無法符合預期，麵包的顏色、造型和筆觸也不一定能維持一致。有時候即使生成了圖片，放進 Canva 排版後，才發現尺寸或整體視覺效果不太理想，需要重新調整甚至再次生成。這些過程讓我體會到，完成一件作品並不是一次就能到位，而是需要不斷的嘗試、修正。</p><p id="430c3007-814f-8011-a4c0-dc3b30e6f528" class="" dir="auto">這次也將這學期 AI 共學的經驗運用在作業中。尤其是在與 AI 討論圖片的過程中，我發現自己開始能夠更具體地表達設計需求，而不是只說出「我想要可愛一點」或「感覺不太對」; 我會進一步思考是那些顏色太鮮豔、筆觸不夠自然、造型太過相似，還是整體視覺效果不夠協調，透過一次次的討論與修正，也讓我逐漸找到自己想要的風格。</p><p id="430c3007-814f-80d6-b669-f9e67a6d23d1" class="" dir="auto">對我來說，這次 AI 共學最大的收穫是 : 讓我從單純使用 AI 生成圖片，慢慢轉變成能夠和 AI 一起討論與建立設計方向，AI 提供了更多創作上的可能性，但最終仍需要透過自己的觀察與判斷，才能決定出最適合的設計。</p><p id="430c3007-814f-8090-a969-c789d43f7192" class="" dir="auto">從一開始的毫無頭緒，到最後順利完成一本具有明確主題的麵包桌曆，這個過程不僅讓我更熟悉 AI 工具與canva的應用，也讓我對主題發想、視覺統整與執行有了更多的體會。</p><p id="430c3007-814f-8034-b998-d09f922ff952" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
